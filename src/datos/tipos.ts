@@ -48,9 +48,19 @@ export type RegaloOpciones = Comun & {
     talla?: string;
     foto?: Foto;
   }[];
+  /** Talla que aplica a todas las opciones (se muestra una vez, bien visible). */
+  talla?: string;
   /** Notas a mano (se ven escritas con pluma). */
   notas?: string[];
   tiendas?: string[];
+};
+
+/** Precio aproximado (cuando no hay uno fijo): un valor o un rango. */
+export type PrecioAprox = {
+  /** p. ej. '200 mL' */
+  presentacion?: string;
+  min: number;
+  max?: number;
 };
 
 /** Un perfume (o cualquier objeto que merezca su propia "sesión de fotos"). */
@@ -63,6 +73,10 @@ export type RegaloPerfume = Comun & {
   concentracion: string;
   presentacion?: { ideal: string; siNo?: string };
   precio?: number;
+  /** Precios aproximados (el primero es el que sale en el índice). */
+  precioAprox?: PrecioAprox[];
+  /** De dónde salió el precio aproximado y cuándo. */
+  precioNota?: string;
   /** Texto gigante decorativo detrás de la foto (p. ej. '200 mL' o 'X'). */
   fondo?: string;
   /** Acepta **círculo** y __subrayado__ de pluma. */

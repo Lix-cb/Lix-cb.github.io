@@ -300,3 +300,43 @@
     max-width: 36rem;
   }
 }
+
+/* talla general: etiqueta de caja de zapatos */
+.tallaGeneral {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'rubro valor'
+    'para para';
+  align-items: baseline;
+  column-gap: 0.7rem;
+  margin-top: 1.1rem;
+  padding: 0.55rem 0.85rem 0.6rem;
+  border: 2px solid var(--tinta);
+  background: rgb(255 255 255 / 0.35);
+  rotate: -1deg;
+}
+
+.tallaRubro {
+  grid-area: rubro;
+  color: var(--rojo-texto);
+}
+
+.tallaValor {
+  grid-area: valor;
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100, 'opsz' 72;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.tallaPara {
+  grid-area: para;
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid rgb(29 26 22 / 0.3);
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-size: 0.92rem;
+}

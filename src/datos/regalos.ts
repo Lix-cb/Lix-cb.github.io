@@ -35,8 +35,9 @@ export const lista = {
   },
 };
 
+// Portadas: Tienda Panini México (tomos 1 y 3–16) y Whakoom (tomo 2, misma edición).
 const portadaSBR = (tomo: number): Foto | null => {
-  if (tomo === 2) return null; // no encontré la portada oficial del tomo 2 (ya lo tengo)
+  if (tomo < 1 || tomo > 16) return null;
   const n = String(tomo).padStart(2, '0');
   return {
     src: `regalos/manga/sbr-${n}`,
@@ -73,7 +74,6 @@ export const regalos: Regalo[] = [
         modelo: 'Chuck Taylor All Star Hi',
         detalle: 'negros, de bota',
         precio: 1940,
-        talla: 'CM 29',
         foto: {
           src: 'regalos/tenis/converse',
           anchos: [600, 1000],
@@ -84,6 +84,7 @@ export const regalos: Regalo[] = [
         },
       },
     ],
+    talla: '28.5 cm',
     notas: ['No hay fijón.', 'Los quiero para el diario.'],
     dondeConseguir: 'En cualquier tienda de su preferencia, ya sea',
     tiendas: ['Nike', 'Converse', 'Medrano', 'San Juan de Dios', 'etc.'],
@@ -101,7 +102,13 @@ export const regalos: Regalo[] = [
     presentacion: { ideal: '200 mL', siNo: '100 mL' },
     fondo: '200',
     nota: 'si se puede de 200 mL, si no de 100 uwu',
-    precioIndice: 'ver link',
+    // Mercado Libre (el link de abajo: $2,160, con descuento $2,008) y otros vendedores;
+    // 100 mL en Walmart / Bodega Aurrerá. Consultado en diciembre de 2026.
+    precioAprox: [
+      { presentacion: '200 mL', min: 1900, max: 2200 },
+      { presentacion: '100 mL', min: 1300 },
+    ],
+    precioNota: 'en línea, diciembre 2026 · cambia según el vendedor',
     dondeConseguir:
       'En cualquier tienda departamental saldrá muy caro, mejor pídanlo en Mercado Libre con un vendedor verificado (Amora Beauty, The Fragance, etc).',
     aviso: 'Pídanle ayuda a René',
@@ -132,7 +139,11 @@ export const regalos: Regalo[] = [
     concentracion: 'Eau de Toilette',
     fondo: 'X',
     nota: 'Está **barato**, es el que uso del diario',
-    precioIndice: 'barato',
+    // el link del PDF es la presentación de 125 mL; en Mercado Libre va de ~$740 a ~$900
+    // (en Liverpool / Sears, precio de lista $1,650). Consultado en diciembre de 2026.
+    presentacion: { ideal: '125 mL (la del link)' },
+    precioAprox: [{ presentacion: '125 mL', min: 750, max: 900 }],
+    precioNota: 'en Mercado Libre, diciembre 2026',
     dondeConseguir: 'Mercado Libre',
     enlaces: [
       {

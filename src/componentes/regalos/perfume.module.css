@@ -371,3 +371,26 @@
     translate: 0 24px;
   }
 }
+
+/* precio aproximado en la ficha */
+.precioLinea {
+  display: block;
+}
+
+.precioLinea strong {
+  font-weight: 750;
+  font-size: 1.12rem;
+}
+
+.precioPres {
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+.precioNota {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  opacity: 0.75;
+}

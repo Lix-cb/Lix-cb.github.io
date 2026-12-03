@@ -56,9 +56,10 @@ El PDF es la fuente de verdad. Lo que se agregó o interpretó:
 
 - **16 tomos** de Steel Ball Run: dato de la Tienda Panini México (la edición termina en el Nº 16). Los que no están
   en la lista de faltantes se muestran como "ya lo tengo".
-- **Talla "CM 29"**: venía en la captura del Converse del PDF; se muestra solo en ese tenis.
-- **Perfumes sin precio**: el PDF no los trae; el índice dice "ver link" (One Million) y "barato" (Halloween, como
-  dice el PDF).
+- **Talla 28.5 cm** para los dos tenis (confirmada después; el "CM 29" de la captura del PDF era el filtro de la tienda).
+- **Precios aproximados de los perfumes**: el PDF no los traía; se buscaron en diciembre de 2026 (fuentes en el README)
+  y se muestran como rango con la nota "cambia según el vendedor". El "Está barato" del PDF se conserva en la cita.
+- **Portada del tomo 2**: la Tienda Panini ya no la tiene; se tomó de Whakoom (misma edición de Panini México).
 - "Eau de Toilette (el tradicional)" y la marca Rabanne salen del propio link de Mercado Libre del PDF.
 - "Ojo: que diga MAN X" junto a la foto de la caja: para no confundirlo con otros Halloween Man.
 - El billete es una ilustración propia (no reproduce un billete real ni a ninguna persona); "un quiñón" es un guiño

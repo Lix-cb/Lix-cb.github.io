@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { RegaloPerfume } from '../../datos/tipos';
 import { azar } from '../../lib/garabatos';
 import { movimientoReducido } from '../../lib/movimiento';
-import { dinero } from '../../lib/util';
+import { dinero, rango } from '../../lib/util';
 import { AvisarGrupo, EnlaceTienda } from '../Enlaces';
 import { Foto } from '../Foto';
 import { Flecha, Nota } from '../pluma/Pluma';
@@ -61,6 +61,19 @@ export function Perfume({ r, n, total }: Props) {
       </>,
     ]);
   if (r.precio != null) filas.push(['Precio', dinero(r.precio)]);
+  else if (r.precioAprox?.length)
+    filas.push([
+      'Precio aprox.',
+      <>
+        {r.precioAprox.map((p, i) => (
+          <span key={i} className={s.precioLinea}>
+            <strong className="num">{rango(p)}</strong>
+            {p.presentacion && <span className={s.precioPres}> · {p.presentacion}</span>}
+          </span>
+        ))}
+        {r.precioNota && <span className={s.precioNota}>{r.precioNota}</span>}
+      </>,
+    ]);
   if (r.dondeConseguir) filas.push(['Dónde', r.dondeConseguir]);
 
   return (

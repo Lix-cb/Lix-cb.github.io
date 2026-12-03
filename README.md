@@ -114,6 +114,9 @@ scripts/
 | Rabanne 1 Million Eau de Toilette 200 mL | [Lookfantastic](https://www.lookfantastic.com/p/paco-rabanne-1million-for-him-edt-200ml/10952568/), fondo recortado |
 | Halloween Man X Eau de Toilette | [Perfumes Club](https://www.perfumesclub.co.uk/en/jesus-del-pozo/halloween-man-x-eau-de-toilette-spray/p_06031/) (botella, recortada) y [Druni](https://www.druni.es/halloween-man-x-eau-toilette-hombre) (caja) |
 | Steel Ball Run, Panini México, tomos 1 y 3–16 | [Tienda Panini México](https://tiendapanini.com.mx/catalogsearch/result/?q=steel+ball+run) |
+| Steel Ball Run, Panini México, tomo 2 | [Whakoom](https://www.whakoom.com/ediciones/644101) (la tienda de Panini ya no lo tiene; misma edición y diseño) |
+
+**Precios aproximados de los perfumes** (diciembre 2026): One Million 200 mL en [Mercado Libre](https://www.mercadolibre.com.mx/paco-rabanne-1-million-eau-de-toilette-200ml-para-hombre/p/MLM6072140) ($2,160, con descuento $2,008; otros vendedores $1,900–2,200) y 100 mL en [Walmart](https://www.walmart.com.mx/ip/00070101969357) / [Bodega Aurrerá](https://www.bodegaaurrera.com.mx/ip/one-million-100-ml-edt-spray-paco-rabanne-one-million-model/00070101969357) (~$1,260–1,275); Halloween Man X 125 mL en [Mercado Libre](https://www.mercadolibre.com.mx/halloween-man-x-eau-de-toilette-125ml-para-hombre/p/MLM17341468/s) (~$740–900; lista en [Liverpool](https://www.liverpool.com.mx/tienda/pdp/eau-de-toilette-halloween-man-x/1080072526) $1,650). Están en `precioAprox` dentro de `regalos.ts`.
 
 **Ilustraciones propias:** el billete del "Banco de Cositas", la mochila, las velitas, el cartel, todos los trazos de pluma y el favicon.
 

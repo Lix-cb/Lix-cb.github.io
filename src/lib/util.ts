@@ -1,9 +1,13 @@
-import type { Foto, Regalo } from '../datos/tipos';
+import type { Foto, PrecioAprox, Regalo } from '../datos/tipos';
 
 const pesos = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 });
 
 /** 2300 → "$2,300" */
 export const dinero = (n: number) => `$${pesos.format(n)}`;
+
+/** { min: 1900, max: 2200 } → "$1,900 – 2,200" */
+export const rango = (p: PrecioAprox) =>
+  p.max != null && p.max !== p.min ? `${dinero(p.min)} – ${pesos.format(p.max)}` : dinero(p.min);
 
 /** Ruta pública respetando `base` de Vite. */
 export const ruta = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, '')}`;
@@ -33,6 +37,8 @@ export function precioIndice(r: Regalo): string {
     case 'coleccion':
       return `${dinero(Math.min(...r.precios.map((p) => p.precio)))} c/u`;
     case 'perfume':
+      if (r.precio != null) return dinero(r.precio);
+      return r.precioAprox?.length ? `≈ ${rango(r.precioAprox[0])}` : '—';
     case 'basico':
       return r.precio != null ? dinero(r.precio) : '—';
     default:

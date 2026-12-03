@@ -22,6 +22,14 @@ export function Opciones({ r, n, total }: Props) {
           {r.titulo}
         </h2>
 
+        {r.talla && (
+          <p className={s.tallaGeneral}>
+            <span className={`etiqueta ${s.tallaRubro}`}>Talla</span>
+            <strong className={`${s.tallaValor} num`}>{r.talla}</strong>
+            {r.opciones.length > 1 && <span className={s.tallaPara}>la misma en cualquiera de los dos</span>}
+          </p>
+        )}
+
         <div className={s.opciones}>
           {r.opciones.map((o, i) => (
             <div key={o.modelo} className={s.bloque} data-lado={i % 2 ? 'b' : 'a'}>
