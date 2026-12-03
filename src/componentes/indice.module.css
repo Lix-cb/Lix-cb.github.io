@@ -1,0 +1,189 @@
+.indice {
+  padding-bottom: var(--sep-seccion);
+}
+
+.cabeza {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 3px double var(--tinta);
+}
+
+.titulo {
+  font-weight: 750;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 96;
+  font-size: clamp(2.3rem, 10vw, 4.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  max-width: 7ch;
+}
+
+.orden {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.1rem;
+  margin-bottom: -0.2rem;
+  text-align: right;
+}
+
+.orden > span {
+  font-size: 1.05rem;
+  max-width: 7.5rem;
+}
+
+.orden svg {
+  width: 1.4rem;
+  height: auto;
+  flex: none;
+}
+
+/* fila: [nº] SECCIÓN ········· $precio
+ *            Nombre del regalo            */
+.fila {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  grid-template-areas:
+    'num linea'
+    'num nombre';
+  row-gap: 0.25rem;
+  min-height: 4.5rem;
+  padding-block: 0.95rem 1rem;
+  border-bottom: 1px solid rgb(29 26 22 / 0.28);
+  text-decoration: none;
+}
+
+.num {
+  grid-area: num;
+  padding-top: 0.05rem;
+  font-family: var(--f-texto);
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100, 'opsz' 48;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--rojo-texto);
+}
+
+.linea {
+  grid-area: linea;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.seccion {
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 78;
+  font-weight: 640;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.puntos {
+  flex: 1;
+  min-width: 1rem;
+  height: 2px;
+  align-self: center;
+  translate: 0 0.15em;
+  background: radial-gradient(circle, currentColor 0.9px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
+  opacity: 0.5;
+}
+
+.precio {
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-variation-settings: 'SOFT' 100, 'opsz' 36;
+  font-size: 1.1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.titulo2 {
+  grid-area: nombre;
+  font-size: 1.22rem;
+  line-height: 1.22;
+  font-weight: 470;
+  font-variation-settings: 'SOFT' 100, 'opsz' 30;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.fila:active .titulo2,
+.fila:focus-visible .titulo2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .fila {
+    transition: padding 0.25s cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+
+  .fila::before {
+    content: '';
+    position: absolute;
+    inset: 0.4rem -0.5rem;
+    background: var(--marcatextos);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.4, 1);
+    z-index: -1;
+    border-radius: 2px 6px 3px 5px;
+  }
+
+  .fila:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 60em) {
+  .indice {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .cabeza {
+    grid-column: 1 / 5;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    border-bottom: 0;
+    border-top: 3px double var(--tinta);
+    padding-top: 1rem;
+  }
+
+  .orden {
+    margin-top: 1.5rem;
+    text-align: left;
+  }
+
+  .lista {
+    grid-column: 5 / -1;
+    border-top: 3px double var(--tinta);
+  }
+
+  .fila {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    min-height: 5.5rem;
+  }
+
+  .num {
+    font-size: 1.6rem;
+  }
+
+  .titulo2 {
+    font-size: 1.6rem;
+  }
+
+  .precio {
+    font-size: 1.35rem;
+  }
+}

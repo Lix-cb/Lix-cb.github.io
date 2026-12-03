@@ -1,0 +1,208 @@
+/* ─────────────────────────────────────────────────────────────
+   Cositas Nº 22 — sistema visual
+   Dos capas: lo impreso (tinta + una tinta directa roja, quieto)
+   y lo escrito a mano (pluma azul, lo único que se mueve).
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* papel y tintas */
+  --papel: #f3ede1;
+  --papel-hondo: #e9dfcc;
+  --tinta: #1d1a16;
+  --tinta-suave: #5c554b;
+  --rojo: #d43d25;
+  --rojo-texto: #b1301b;
+  --pluma: #2643bd;
+  --pluma-clara: #b4c3ff;
+  --marcatextos: rgb(255 226 77 / 0.85);
+
+  /* campos de color por sección */
+  --oro: #e3b84a;
+  --oro-hondo: #b8892a;
+  --noche: #0e1830;
+  --noche-luz: #1d3466;
+  --billete: #d6e6d6;
+  --billete-tinta: #1e5a46;
+  --periodico: #e4ddcf;
+
+  /* tipografía */
+  --f-texto: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --f-etiqueta: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --f-pluma: 'Shantell Sans Variable', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  --f-oeste: 'Rye', 'Fraunces Variable', Georgia, serif;
+
+  /* ritmo */
+  --margen: clamp(1.15rem, 5.2vw, 3.5rem);
+  --ancho: 76rem;
+  --medida: 33rem;
+  --sep-seccion: clamp(4.5rem, 16vw, 10rem);
+
+  /* grano de papel (ruido) */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grano-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* tinta gastada (máscara para sellos) */
+  --tinta-gastada: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--grano), var(--papel);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 60em) {
+  body {
+    font-size: 1.1875rem;
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--pluma);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--marcatextos);
+  color: var(--tinta);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.6rem 0.9rem;
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 0.75rem;
+}
+
+/* etiquetas impresas (mayúsculas condensadas) */
+.etiqueta {
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 78;
+  font-weight: 640;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* contenedor general */
+.pliego {
+  width: 100%;
+  max-width: calc(var(--ancho) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+/* la capa de pluma solo se "esconde" para animarse si hay JS
+   (sin JS o con movimiento reducido, todo se ve desde el principio) */
+[data-pluma] {
+  --revelado: 1;
+}
+
+.js [data-pluma][data-visto='false'] {
+  --revelado: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-pluma][data-visto='false'] {
+    --revelado: 1;
+  }
+}

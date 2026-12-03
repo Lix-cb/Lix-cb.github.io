@@ -1,0 +1,502 @@
+.portada {
+  padding-top: max(0.4rem, env(safe-area-inset-top));
+  padding-bottom: clamp(3rem, 10vw, 6rem);
+  overflow: clip;
+}
+
+.marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* franja superior: número, fecha */
+.franja {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.7rem 0.6rem;
+  border-bottom: 1.5px solid var(--tinta);
+}
+
+.franjaCentro {
+  display: none;
+}
+
+@media (min-width: 25em) {
+  .franjaCentro {
+    display: inline;
+  }
+}
+
+/* cabecera */
+.cabecera {
+  margin-top: 0.06em;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.mancheta {
+  display: block;
+  font-family: var(--f-texto);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  font-size: min(calc((100vw - 2 * var(--margen)) / 2.98), 24rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  margin-left: -0.045em;
+  color: var(--rojo);
+  white-space: nowrap;
+}
+
+.lema {
+  justify-self: end;
+  margin-top: -0.08em;
+  font-style: italic;
+  font-weight: 380;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
+  font-size: clamp(1.45rem, 6.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* ── bodegón ─────────────────────────────── */
+.arte {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 38rem);
+  justify-self: center;
+  aspect-ratio: 1 / 1.04;
+  margin-top: clamp(0.5rem, 3vw, 1.5rem);
+  isolation: isolate;
+}
+
+.objeto {
+  position: absolute;
+}
+
+/* sombra de contacto sobre el papel */
+.objeto::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -2.5%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgb(48 34 18 / 0.32), rgb(48 34 18 / 0));
+  z-index: -1;
+}
+
+.manga {
+  width: 22cqw;
+  left: 62cqw;
+  top: 35cqw;
+  rotate: 7deg;
+  z-index: 2;
+}
+
+.manga::after {
+  display: none;
+}
+
+.manga img {
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.25),
+    0 10px 22px -6px rgb(40 25 10 / 0.45);
+}
+
+.millon {
+  width: 20.5cqw;
+  left: 67cqw;
+  bottom: 3cqw;
+  rotate: -2deg;
+  z-index: 3;
+}
+
+.halloween {
+  width: 13.5cqw;
+  left: 85.5cqw;
+  bottom: 3.5cqw;
+  rotate: 3deg;
+  z-index: 3;
+}
+
+.blazer {
+  width: 70cqw;
+  left: -3cqw;
+  bottom: 1.5cqw;
+  rotate: -2.5deg;
+  z-index: 4;
+}
+
+.blazer::after {
+  left: 10%;
+  right: 4%;
+  bottom: 1%;
+  height: 10%;
+}
+
+/* ── velitas ─────────────────────────────── */
+.velas {
+  position: absolute;
+  left: -1cqw;
+  top: 9cqw;
+  display: flex;
+  font-size: 60cqw;
+  line-height: 0.8;
+  z-index: 1;
+}
+
+.vela {
+  position: relative;
+  display: block;
+}
+
+.vela + .vela {
+  margin-left: -0.06em;
+}
+
+.digito {
+  display: block;
+  font-family: var(--f-texto);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144;
+  letter-spacing: -0.02em;
+  background: linear-gradient(172deg, #f3d77f 8%, #d4a13a 38%, #f0cf6b 52%, #b9862a 70%, #e2b955 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.012em 0 rgb(120 80 20 / 0.45));
+  user-select: none;
+}
+
+.mecha {
+  position: absolute;
+  left: 50%;
+  top: 0.005em;
+  width: 0.016em;
+  height: 0.075em;
+  translate: -50% 0;
+  background: #2c2620;
+  border-radius: 2px;
+}
+
+.soplo {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.03em);
+  width: 0.2em;
+  height: 0.24em;
+  translate: -50% 0;
+  display: grid;
+  place-items: end center;
+  touch-action: manipulation;
+}
+
+.llama {
+  width: 0.085em;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 0 0.03em rgb(255 176 50 / 0.75));
+  animation: parpadeo 1.9s ease-in-out infinite;
+  transition:
+    scale 0.18s ease-in,
+    opacity 0.18s ease-in;
+}
+
+.humo {
+  position: absolute;
+  left: 50%;
+  bottom: 0.02em;
+  width: 0.06em;
+  translate: -50% 0;
+  color: rgb(60 55 50 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.humo path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.vela[data-apagada='true'] .llama {
+  scale: 0.2 0;
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.vela[data-apagada='true'] .humo {
+  animation: humo 1.8s ease-out forwards;
+}
+
+.vela[data-apagada='true'] .humo path {
+  animation: humoTrazo 1.4s ease-out forwards;
+}
+
+@keyframes parpadeo {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  22% {
+    transform: scale(0.94, 1.07) skewX(2.5deg);
+  }
+  48% {
+    transform: scale(1.04, 0.95) skewX(-1.5deg);
+  }
+  71% {
+    transform: scale(0.97, 1.04) skewX(1deg);
+  }
+}
+
+@keyframes humo {
+  0% {
+    opacity: 0.9;
+    translate: -50% 0;
+  }
+  100% {
+    opacity: 0;
+    translate: -40% -0.08em;
+  }
+}
+
+@keyframes humoTrazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.soplen {
+  position: absolute;
+  left: 52cqw;
+  top: -1cqw;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.15rem;
+  z-index: 5;
+}
+
+.soplen > svg {
+  width: 2.4rem;
+  height: auto;
+  transform: scaleX(-1) translateY(0.4rem);
+}
+
+/* ── estallido "faltan N días" ───────────── */
+.estallido {
+  position: absolute;
+  right: -1cqw;
+  top: 1cqw;
+  width: 25cqw;
+  aspect-ratio: 1;
+  color: var(--rojo);
+  rotate: 12deg;
+  z-index: 6;
+  animation: aparece 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.estallido svg {
+  width: 100%;
+  height: 100%;
+}
+
+.estallidoTexto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--papel);
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 70;
+  font-weight: 750;
+  text-transform: uppercase;
+  font-size: 2.9cqw;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.estallidoTexto strong {
+  font-family: var(--f-texto);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  font-size: 10cqw;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+  text-transform: none;
+}
+
+.estallidoTexto[data-largo='true'] strong {
+  font-size: 4.6cqw;
+  line-height: 1.05;
+}
+
+@keyframes aparece {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@container (max-width: 330px) {
+  .coincidencia {
+    display: none;
+  }
+}
+
+.coincidencia {
+  position: absolute;
+  right: 0;
+  top: 27.5cqw;
+  max-width: 32cqw;
+  font-size: max(0.92rem, 3.3cqw);
+  line-height: 1.05;
+  z-index: 6;
+  text-align: right;
+}
+
+/* ── texto de portada ────────────────────── */
+.entrada {
+  margin-top: clamp(1.25rem, 5vw, 2rem);
+  font-size: clamp(1.3rem, 5.4vw, 1.9rem);
+  line-height: 1.22;
+  font-weight: 420;
+  font-variation-settings: 'SOFT' 100, 'opsz' 48;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  max-width: 24ch;
+}
+
+.entrada em {
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 48;
+  color: var(--rojo-texto);
+}
+
+.llamadas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(1.75rem, 6vw, 2.5rem);
+  border-top: 1.5px solid var(--tinta);
+}
+
+.llamadas li {
+  border-bottom: 1px solid rgb(29 26 22 / 0.25);
+}
+
+.llamadas li:nth-child(odd) {
+  border-right: 1px solid rgb(29 26 22 / 0.25);
+}
+
+.llamadas a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 100%;
+  padding: 0.8rem 0.75rem 0.9rem 0;
+  text-decoration: none;
+}
+
+.llamadas li:nth-child(even) a {
+  padding-left: 0.85rem;
+  padding-right: 0;
+}
+
+.llamadas .etiqueta {
+  color: var(--rojo-texto);
+  font-size: 0.7rem;
+}
+
+.llamada {
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 30;
+  font-size: 1.12rem;
+  line-height: 1.15;
+}
+
+@media (hover: hover) {
+  .llamadas a:hover .llamada {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+.pie {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.barras {
+  width: 6.2rem;
+  height: 2.3rem;
+  flex: none;
+  color: var(--tinta);
+}
+
+.pie p {
+  font-size: 0.66rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+/* ── escritorio: la portada se vuelve pliego ─ */
+@media (min-width: 60em) {
+  .marco {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .franja,
+  .cabecera {
+    grid-column: 1 / -1;
+  }
+
+  .lema {
+    grid-column: 6 / -1;
+  }
+
+  .arte {
+    grid-column: 6 / -1;
+    grid-row: 4 / span 3;
+    margin-top: 2.5rem;
+  }
+
+  .entrada {
+    grid-column: 1 / 6;
+    grid-row: 4;
+    align-self: start;
+    margin-top: 2.5rem;
+    font-size: clamp(1.7rem, 2.3vw, 2.25rem);
+  }
+
+  .llamadas {
+    grid-column: 1 / 6;
+    grid-row: 5;
+    align-self: start;
+  }
+
+  .pie {
+    grid-column: 1 / 6;
+    grid-row: 6;
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .llama {
+    animation: none;
+  }
+
+  .estallido {
+    animation: none;
+  }
+}

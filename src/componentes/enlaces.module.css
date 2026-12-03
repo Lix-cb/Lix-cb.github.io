@@ -1,0 +1,112 @@
+/* franja de tienda */
+.tienda {
+  --fondo-hover: var(--tinta);
+  --texto-hover: var(--papel);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'texto flecha'
+    'dominio flecha';
+  align-items: center;
+  column-gap: 1rem;
+  min-height: 4rem;
+  padding: 0.85rem 0.2rem 0.8rem;
+  border-block: 1.5px solid currentColor;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    padding 0.25s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.tienda + .tienda {
+  border-top: 0;
+}
+
+.tiendaTexto {
+  grid-area: texto;
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 80;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.tiendaDominio {
+  grid-area: dominio;
+  font-family: var(--f-texto);
+  font-style: italic;
+  font-size: 0.9rem;
+  opacity: 0.72;
+}
+
+.tiendaFlecha {
+  grid-area: flecha;
+  width: 1.35rem;
+  height: 1.35rem;
+  transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@media (hover: hover) {
+  .tienda:hover {
+    background: var(--fondo-hover);
+    color: var(--texto-hover);
+    padding-inline: 1rem;
+  }
+
+  .tienda:hover .tiendaFlecha {
+    transform: translate(3px, -3px);
+  }
+}
+
+.tienda:active {
+  background: var(--fondo-hover);
+  color: var(--texto-hover);
+}
+
+/* avisar al grupo */
+.avisar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 3rem;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.avisarPregunta {
+  font-family: var(--f-texto);
+  font-style: italic;
+  font-size: 0.98rem;
+  opacity: 0.78;
+}
+
+.avisarAccion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 80;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.avisarAccion svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+@media (hover: hover) {
+  .avisar:hover .avisarAccion {
+    text-decoration-color: var(--rojo);
+  }
+}

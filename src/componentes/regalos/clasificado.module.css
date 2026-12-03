@@ -1,0 +1,92 @@
+.clasificados {
+  --color-acento: var(--tinta);
+  padding-block: clamp(3rem, 10vw, 6rem) clamp(3.5rem, 12vw, 6.5rem);
+  background:
+    var(--grano),
+    repeating-linear-gradient(90deg, transparent 0 calc(33.333% - 0.5px), rgb(29 26 22 / 0.14) calc(33.333% - 0.5px) 33.333%),
+    var(--periodico);
+}
+
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.anuncio {
+  padding: 1.1rem 1rem 1.2rem;
+  border: 1.5px solid var(--tinta);
+  background: rgb(243 237 225 / 0.6);
+  box-shadow: 4px 4px 0 rgb(29 26 22 / 0.85);
+}
+
+.encabezado {
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 62;
+  font-weight: 900;
+  font-size: clamp(1.9rem, 9vw, 3.2rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px double var(--tinta);
+}
+
+.texto {
+  margin-top: 0.7rem;
+  font-weight: 500;
+  font-variation-settings: 'SOFT' 50, 'opsz' 24;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.informes {
+  margin-top: 0.8rem;
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 75;
+  font-weight: 650;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dibujo {
+  width: 100%;
+  height: auto;
+  color: var(--pluma);
+  rotate: 5deg;
+}
+
+.dibujo path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--revelado, 1));
+  opacity: var(--revelado, 1);
+  transition:
+    stroke-dashoffset var(--dur, 0.6s) cubic-bezier(0.6, 0.05, 0.3, 1) var(--retraso, 0s),
+    opacity 0.01s linear var(--retraso, 0s);
+}
+
+.acciones {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 48em) {
+  .pagina {
+    grid-template-columns: minmax(0, 32rem) 17rem;
+    gap: 4rem;
+  }
+
+  .anuncio {
+    padding: 1.6rem 1.6rem 1.7rem;
+    box-shadow: 6px 6px 0 rgb(29 26 22 / 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dibujo path {
+    transition: none;
+  }
+}

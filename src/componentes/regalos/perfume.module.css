@@ -1,0 +1,373 @@
+.perfume {
+  position: relative;
+  padding-block: clamp(2.75rem, 9vw, 6rem) clamp(3.5rem, 12vw, 7rem);
+  overflow: clip;
+}
+
+.perfume[data-tema='oro'] {
+  --color-acento: #9b2a17;
+  --color-pluma: #1f37a3; /* pluma más oscura: 5.3:1 sobre el dorado */
+  background: var(--grano), var(--oro);
+  color: var(--tinta);
+}
+
+.perfume[data-tema='noche'] {
+  --color-pluma: var(--pluma-clara);
+  --color-acento: #ff7a5c;
+  background:
+    var(--grano-claro),
+    radial-gradient(120% 60% at 70% 18%, #172a52 0%, rgb(14 24 48 / 0) 60%),
+    var(--noche);
+  color: var(--papel);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.perfume[data-tema='noche'] :focus-visible {
+  outline-color: var(--pluma-clara);
+}
+
+/* ── escena de foto ── */
+.escena {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 21rem;
+  padding-block: 1rem 2rem;
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+  line-height: 0.8;
+  z-index: 0;
+}
+
+.perfume[data-tema='oro'] .fondo {
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  font-size: min(52cqw, 24rem);
+  letter-spacing: -0.06em;
+  color: #cf9f35;
+  text-shadow: 0 1px 0 rgb(255 240 190 / 0.45);
+}
+
+.perfume[data-tema='noche'] .fondo {
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 62;
+  font-weight: 200;
+  font-size: min(115vw, 44rem);
+  color: #233a6e;
+}
+
+.frascoMov {
+  position: relative;
+  z-index: 1;
+}
+
+.frasco {
+  position: relative;
+  display: block;
+  width: 34vw;
+  max-width: 13.5rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.perfume[data-tema='noche'] .frasco {
+  width: 36vw;
+  max-width: 13rem;
+}
+
+.frasco:active {
+  transform: scale(0.97) rotate(-1deg);
+}
+
+/* sombra de contacto */
+.frasco::after {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -3%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgb(50 30 5 / 0.38), transparent);
+  z-index: -1;
+}
+
+.perfume[data-tema='noche'] .frasco::before {
+  content: '';
+  position: absolute;
+  inset: -30% -55%;
+  background: radial-gradient(closest-side, rgb(120 170 255 / 0.28), transparent 70%);
+  z-index: -1;
+}
+
+.perfume[data-tema='noche'] .frasco::after {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+
+/* rocío */
+.nube {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.nube span {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0));
+  opacity: 0;
+  animation: rocio var(--t) cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) forwards;
+}
+
+@keyframes rocio {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.notaOro {
+  position: absolute;
+  left: 0;
+  top: 8%;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  width: 36vw;
+  max-width: 13rem;
+}
+
+.notaOro > span {
+  font-size: 1.3rem;
+  text-align: left;
+  justify-self: start;
+  order: -1;
+}
+
+.notaOro svg {
+  width: 3.6rem;
+  height: auto;
+  margin-right: -1.5rem;
+}
+
+/* ── texto ── */
+.texto {
+  position: relative;
+  z-index: 1;
+}
+
+.antetitulo {
+  opacity: 0.85;
+}
+
+.titulo {
+  margin-top: 0.4rem;
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  font-size: clamp(3rem, 15vw, 6.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  margin-left: -0.03em;
+}
+
+.cita {
+  margin-top: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72;
+  font-size: clamp(1.7rem, 7.4vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ficha {
+  margin-top: 1.75rem;
+}
+
+.ficha strong {
+  font-weight: 750;
+}
+
+/* post-it */
+.aviso {
+  position: relative;
+  margin: 2rem 0 0.25rem auto;
+  width: min(17rem, 82%);
+  padding: 1.4rem 1.2rem 1.25rem;
+  background: var(--grano), #fbf3dc;
+  rotate: 2.2deg;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.08),
+    0 14px 22px -14px rgb(60 35 0 / 0.55);
+}
+
+.cinta {
+  position: absolute;
+  left: 50%;
+  top: -0.7rem;
+  width: 5.5rem;
+  height: 1.5rem;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgb(255 255 255 / 0.5);
+  border-left: 1px dashed rgb(0 0 0 / 0.08);
+  border-right: 1px dashed rgb(0 0 0 / 0.08);
+}
+
+.avisoTexto {
+  display: block;
+  font-size: 1.85rem;
+  font-weight: 560;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* foto de la caja, pegada como impresión */
+.caja {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.caja > span:first-child {
+  flex: none;
+  width: 8.5rem;
+  padding: 0.35rem;
+  background: #fff;
+  rotate: -3deg;
+  box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.6);
+}
+
+.caja figcaption > span {
+  font-size: 1.35rem;
+}
+
+.enlaces {
+  margin-top: 2rem;
+}
+
+.perfume[data-tema='noche'] .enlaces a {
+  --fondo-hover: var(--papel);
+  --texto-hover: var(--noche);
+}
+
+.perfume[data-tema='oro'] .enlaces a {
+  --fondo-hover: var(--tinta);
+  --texto-hover: var(--oro);
+}
+
+.acciones {
+  margin-top: 1.25rem;
+}
+
+/* ── escritorio ── */
+@media (min-width: 60em) {
+  .rejilla {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .cabeza {
+    grid-column: 1 / -1;
+  }
+
+  .escena {
+    grid-column: 1 / 7;
+    grid-row: 2;
+    min-height: 36rem;
+  }
+
+  .texto {
+    grid-column: 7 / -1;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .perfume[data-tema='noche'] .escena {
+    grid-column: 7 / -1;
+  }
+
+  .perfume[data-tema='noche'] .texto {
+    grid-column: 1 / 7;
+  }
+
+  .frasco {
+    width: 15rem;
+  }
+
+  .perfume[data-tema='noche'] .frasco {
+    width: 12rem;
+  }
+
+  .notaOro {
+    left: 2%;
+    top: 14%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frasco {
+    transition: none;
+  }
+}
+
+/* deriva al hacer scroll (solo navegadores con animaciones ligadas al scroll;
+   en los demás, la escena simplemente se queda quieta) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frascoMov {
+      animation: derivaFrasco linear both;
+      animation-timeline: view();
+    }
+
+    .fondo {
+      animation: derivaFondo linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes derivaFrasco {
+  from {
+    translate: 0 36px;
+  }
+  to {
+    translate: 0 -36px;
+  }
+}
+
+@keyframes derivaFondo {
+  from {
+    translate: 0 -24px;
+  }
+  to {
+    translate: 0 24px;
+  }
+}

@@ -1,0 +1,119 @@
+/* ── texto a mano ── */
+.nota {
+  display: inline-block;
+  font-family: var(--f-pluma);
+  font-weight: 470;
+  font-variation-settings: 'INFM' 100, 'BNCE' 35, 'SPAC' 0;
+  font-size: 1.32rem;
+  line-height: 1.12;
+  color: var(--color-pluma, var(--pluma));
+  transform: rotate(var(--giro, -2deg));
+  transform-origin: left center;
+  text-wrap: balance;
+  -webkit-font-smoothing: auto;
+}
+
+/* la tinta se "escribe" de izquierda a derecha */
+.notaTinta {
+  display: inline-block;
+  clip-path: inset(-30% calc((1 - var(--revelado, 1)) * 101%) -30% -6%);
+  transition: clip-path var(--dur, 0.8s) cubic-bezier(0.55, 0.1, 0.35, 1) var(--retraso, 0s);
+}
+
+/* ── trazos SVG ── */
+.trazo,
+.trazoBajo,
+.libre {
+  color: var(--color-pluma, var(--pluma));
+  pointer-events: none;
+  /* el trazo puede ser más ancho que la palabra que encierra */
+  max-width: none;
+}
+
+.trazo path,
+.trazoBajo path,
+.libre path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--revelado, 1));
+  opacity: var(--revelado, 1);
+  transition:
+    stroke-dashoffset var(--dur, 0.7s) cubic-bezier(0.6, 0.05, 0.3, 1) var(--retraso, 0s),
+    opacity 0.01s linear var(--retraso, 0s);
+}
+
+.rodear,
+.subrayar {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.trazo {
+  position: absolute;
+  overflow: visible;
+  z-index: -1;
+}
+
+.trazoBajo {
+  position: absolute;
+  left: -3px;
+  bottom: -0.42em;
+  overflow: visible;
+}
+
+.libre {
+  overflow: visible;
+}
+
+.firma {
+  width: 9.5rem;
+  height: auto;
+}
+
+/* ── sello de goma ── */
+.sello {
+  display: inline-block;
+  color: var(--rojo);
+}
+
+.selloGolpe {
+  display: inline-block;
+  transform: rotate(var(--giro)) scale(calc(1 + (1 - var(--revelado, 1)) * 0.45));
+  opacity: var(--revelado, 1);
+  transition:
+    transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s,
+    opacity 0.12s linear 0.15s;
+  mix-blend-mode: multiply;
+}
+
+.selloTexto {
+  display: inline-block;
+  padding: 0.5em 0.8em 0.42em;
+  border: 3px solid currentColor;
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  font-family: var(--f-etiqueta);
+  font-variation-settings: 'wdth' 70;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 13em;
+  text-wrap: balance;
+  -webkit-mask-image: var(--tinta-gastada);
+  mask-image: var(--tinta-gastada);
+  -webkit-mask-size: 180px 180px;
+  mask-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notaTinta,
+  .trazo path,
+  .trazoBajo path,
+  .libre path,
+  .selloGolpe {
+    transition: none;
+  }
+}

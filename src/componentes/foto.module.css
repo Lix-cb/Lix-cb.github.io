@@ -1,0 +1,64 @@
+.foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* "revelado": de borroso y claro a nítido, como foto instantánea */
+:global(.js) .foto[data-estado='cargando'] img {
+  opacity: 0;
+  filter: blur(6px) saturate(0.4);
+}
+
+.foto img {
+  transition:
+    opacity 0.5s ease-out,
+    filter 0.7s ease-out;
+}
+
+/* fondo de espera solo para fotos con fondo (las recortadas flotan) */
+.plana[data-estado='cargando'] {
+  background:
+    radial-gradient(circle at 1px 1px, rgb(29 26 22 / 0.18) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--papel-hondo);
+}
+
+.falta {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 2px dashed color-mix(in srgb, var(--color-pluma, var(--pluma)) 55%, transparent);
+  border-radius: 6px;
+}
+
+.faltaTexto {
+  font-family: var(--f-pluma);
+  font-variation-settings: 'INFM' 100;
+  color: var(--color-pluma, var(--pluma));
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  max-width: 18ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto img {
+    transition: opacity 0.2s linear;
+  }
+
+  :global(.js) .foto[data-estado='cargando'] img {
+    filter: none;
+  }
+}

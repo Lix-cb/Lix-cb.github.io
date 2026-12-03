@@ -1,0 +1,65 @@
+.cornisa {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  background: var(--grano), var(--papel);
+  border-bottom: 1.5px solid var(--tinta);
+  translate: 0 -105%;
+  transition: translate 0.32s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.cornisa[data-visible='true'] {
+  translate: 0 0;
+}
+
+.dentro {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  height: 2.9rem;
+}
+
+.marca {
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 48;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--rojo);
+  text-decoration: none;
+}
+
+.marca .num {
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0;
+}
+
+.donde {
+  justify-self: center;
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aIndice {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.35rem;
+  margin-right: -0.35rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  font-size: 0.78rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cornisa {
+    transition: none;
+  }
+}
