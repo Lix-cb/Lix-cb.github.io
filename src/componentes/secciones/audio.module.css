@@ -258,6 +258,182 @@
   }
 }
 
+/* ── bonus track: CD sencillo de 8 cm (tanzaku) con su obi ── */
+.bonus {
+  --acento: var(--violeta);
+  --color-pluma: var(--violeta-hondo);
+  --foco: var(--violeta-hondo);
+  --tienda-fondo: var(--negro);
+  --tienda-texto: var(--lima);
+  --precio-color: var(--violeta-hondo);
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  max-width: 46rem;
+  margin-top: clamp(3.5rem, 12vw, 6rem);
+  color: var(--negro);
+  background:
+    radial-gradient(circle, rgb(123 60 255 / 0.14) 32%, transparent 34%) 0 0 / 9px 9px,
+    var(--papel);
+  box-shadow: 9px 9px 0 var(--violeta);
+  rotate: -0.8deg;
+}
+
+.obi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  background: var(--lima);
+  color: var(--negro);
+}
+
+.obiJp,
+.obiEn {
+  writing-mode: vertical-rl;
+}
+
+.obiJp {
+  font-family: var(--f-logo);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+}
+
+.obiEn {
+  font-family: var(--f-tec);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.bonusCuerpo {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.25rem 1.1rem 1.4rem;
+  min-width: 0;
+}
+
+.bonusArte {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+.esquema {
+  width: min(100%, 17rem);
+  height: auto;
+  overflow: visible;
+}
+
+.esquemaCojin {
+  fill: var(--negro);
+  stroke: var(--negro);
+  stroke-width: 2;
+}
+
+.esquemaCostura {
+  fill: none;
+  stroke: var(--gris);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+
+.esquemaHueco {
+  fill: var(--papel);
+  stroke: var(--violeta);
+  stroke-width: 2.5;
+}
+
+.esquemaBrillo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.esquemaLado {
+  font-family: var(--f-tec);
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--violeta-hondo);
+}
+
+.bonusPie {
+  font-size: 0.5rem;
+  color: var(--gris);
+}
+
+.bonusTexto {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  min-width: 0;
+}
+
+.bonusTexto > :global(div:has(> a)) {
+  width: 100%;
+}
+
+.bonusMarca {
+  font-size: 0.58rem;
+  color: var(--violeta-hondo);
+}
+
+.bonusTitulo {
+  font-family: var(--f-titular);
+  font-stretch: 80%;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 7.4vw, 2.4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.bonusAviso {
+  padding: 0.35rem 0.6rem 0.3rem;
+  background: var(--negro);
+  color: var(--lima);
+  font-family: var(--f-titular);
+  font-stretch: 100%;
+  font-weight: 850;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  rotate: -1.5deg;
+}
+
+.bonus .tracklist {
+  border-top-color: var(--violeta);
+}
+
+.bonus .tracklist li {
+  border-bottom-color: rgb(74 23 194 / 0.25);
+}
+
+.bonus .pista {
+  color: var(--violeta-hondo);
+}
+
+@media (min-width: 48em) {
+  .bonus {
+    margin-inline: auto;
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .bonusCuerpo {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 1.75rem;
+    align-items: center;
+    padding: 1.75rem;
+  }
+
+  .obiJp {
+    font-size: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cd,
   .eq span {

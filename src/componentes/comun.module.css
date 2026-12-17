@@ -123,42 +123,6 @@
   }
 }
 
-/* ── avisar al grupo ── */
-.avisar {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  min-height: 3rem;
-  justify-content: center;
-  text-decoration: none;
-}
-
-.avisarPregunta {
-  font-size: 0.92rem;
-  opacity: 0.8;
-}
-
-.avisarAccion {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--f-titular);
-  font-stretch: 75%;
-  font-weight: 850;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-  text-decoration-color: var(--acento, var(--lima));
-}
-
-.avisarAccion svg {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-
 /* ── precio ── */
 .precio {
   display: grid;
@@ -335,7 +299,7 @@
   margin-top: 0.35rem;
   font-family: var(--f-logo);
   font-stretch: normal;
-  font-size: clamp(0.95rem, 4.2vw, 1.5rem);
+  font-size: clamp(1.3rem, 5.6vw, 1.9rem);
   letter-spacing: 0.12em;
   line-height: 1.1;
   color: var(--acento, var(--lima));

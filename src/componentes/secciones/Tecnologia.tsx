@@ -1,6 +1,6 @@
 import type { RegaloProducto } from '../../datos/tipos';
 import { rango } from '../../lib/util';
-import { AvisarGrupo, CabeceraSeccion, Enlaces } from '../Comun';
+import { CabeceraSeccion, Enlaces } from '../Comun';
 import { Foto } from '../Foto';
 import type { PropsSeccion } from './Secciones';
 import { Notas, Tarjeta } from './Tarjeta';
@@ -112,7 +112,6 @@ function Catalogo({ r }: { r: RegaloProducto }) {
         <Lcd r={r} />
         <Notas notas={r.notas} />
         <Enlaces enlaces={r.enlaces} />
-        <AvisarGrupo id={r.id} titulo={r.titulo} />
       </div>
     </article>
   );

@@ -80,6 +80,9 @@ html {
   scroll-padding-top: 3.5rem;
   overflow-x: clip;
   background: var(--negro);
+  /* Dela Gothic, Michroma, DotGothic, Hachi Maru y Rye tienen un solo grosor:
+     sin esto el navegador les pinta una negrita falsa y los kanji se empastan. */
+  font-synthesis-weight: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

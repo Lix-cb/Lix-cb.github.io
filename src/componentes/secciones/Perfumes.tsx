@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { RegaloProducto } from '../../datos/tipos';
 import { azar } from '../../lib/garabatos';
 import { movimientoReducido } from '../../lib/movimiento';
-import { AvisarGrupo, BloquePrecio, CabeceraSeccion, conMarcas, Enlaces, Ficha, SelloOriginal, sinMarcas } from '../Comun';
+import { BloquePrecio, CabeceraSeccion, conMarcas, Enlaces, Ficha, SelloOriginal, sinMarcas } from '../Comun';
 import { Foto } from '../Foto';
 import { Flecha, Nota } from '../pluma/Pluma';
 import type { PropsSeccion } from './Secciones';
@@ -113,7 +113,6 @@ function Anuncio({ r, n }: { r: RegaloProducto; n: number }) {
           </figure>
         )}
         <Enlaces enlaces={r.enlaces} />
-        <AvisarGrupo id={r.id} titulo={r.titulo} />
       </div>
     </article>
   );

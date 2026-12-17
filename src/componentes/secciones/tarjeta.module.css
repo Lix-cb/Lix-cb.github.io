@@ -61,6 +61,15 @@
   font-weight: 400;
 }
 
+.aviso {
+  justify-self: start;
+  padding: 0.35rem 0.6rem 0.3rem;
+  background: var(--negro);
+  color: var(--lima);
+  font-weight: 700;
+  rotate: -1.5deg;
+}
+
 .notas {
   display: grid;
   gap: 0.4rem;

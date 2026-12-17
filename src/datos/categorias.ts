@@ -47,6 +47,19 @@ export const categorias: Categoria[] = [
     portada: { etiqueta: 'Nuevo', texto: 'Un teclado con pantallita' },
   },
   {
+    id: 'ropa',
+    nombre: 'Ropa',
+    japones: '服',
+    diseno: 'ropa',
+    bajada: 'Camisas en XXL, pantalones en XL.',
+    aviso: {
+      titulo: 'Desde la página, porfa',
+      texto: 'Si escogen esto, es más seguro pedirlo desde la página. Por fuera está mid.',
+      detalle: 'La tienda de YoungLA para México ya cobra en pesos.',
+    },
+    portada: { etiqueta: 'Nuevo', texto: 'Ropa YoungLA, desde su página' },
+  },
+  {
     id: 'lecturas',
     nombre: 'Lecturas',
     japones: 'マンガ',
@@ -65,5 +78,6 @@ export const categorias: Categoria[] = [
     nombre: 'Clasificados',
     japones: '求む',
     diseno: 'clasificados',
+    portada: { etiqueta: 'Se solicita', texto: 'Mochila para la laptop' },
   },
 ];

@@ -75,20 +75,6 @@ export function Enlaces({ enlaces }: { enlaces?: Enlace[] }) {
   );
 }
 
-/** Para coordinarse: WhatsApp con mensaje listo para el grupo de la familia. */
-export function AvisarGrupo({ id, titulo }: { id: string; titulo: string }) {
-  const texto = `¡Yo me encargo de este regalo! 🙋 ${titulo}\n(para que nadie más lo compre)\n${lista.url}#${id}`;
-  return (
-    <a className={s.avisar} href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer">
-      <span className={s.avisarPregunta}>¿Tú lo vas a regalar?</span>
-      <span className={s.avisarAccion}>
-        Avísale al grupo <FlechaSale />
-      </span>
-      <span className="sr-only">(abre WhatsApp con un mensaje listo para enviar)</span>
-    </a>
-  );
-}
-
 /** Precio(s) con su contexto: aproximado, variable, de dónde salió. */
 export function BloquePrecio({ precios, className = '' }: { precios?: Precio[]; className?: string }) {
   if (!precios?.length) return null;

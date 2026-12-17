@@ -72,8 +72,8 @@ export function Cierre() {
           <div>
             <dt className="micro">Fotografía de producto</dt>
             <dd>
-              Nike, Converse México, GOAT, Sole Retriever, Skullcandy, Redragon, Rabanne vía Lookfantastic, Perfumes Club, Druni,
-              Panini México y Whakoom.
+              Nike, Converse México, GOAT, Sole Retriever, Skullcandy, Redragon, YoungLA, Rabanne vía Lookfantastic, Perfumes
+              Club, Druni, Panini México y Whakoom.
             </dd>
           </div>
           <div>

@@ -1,0 +1,314 @@
+/* Ropa: lookbook de streetwear (fondo de estudio morado eléctrico, como las fotos de calle de FRUiTS). */
+.ropa {
+  --acento: var(--lima);
+  --color-pluma: var(--lima);
+  --foco: var(--lima);
+  --precio-color: var(--lima);
+  --tienda-fondo: var(--negro);
+  --tienda-texto: var(--lima);
+  position: relative;
+  padding-block: clamp(3rem, 10vw, 6rem);
+  color: var(--papel);
+  background:
+    var(--grano-oscuro),
+    radial-gradient(120% 70% at 50% 35%, #8a4dff, var(--violeta) 55%, var(--violeta-hondo));
+  overflow: clip;
+}
+
+/* ── aviso: parche cosido ── */
+.parche {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin-bottom: clamp(2rem, 8vw, 3.5rem);
+  padding: 1.3rem 5.6rem 1.3rem 1.3rem;
+  background: var(--lima);
+  color: var(--negro);
+  outline: 2px dashed var(--negro);
+  outline-offset: -0.5rem;
+  box-shadow: 6px 6px 0 var(--negro);
+  rotate: -1deg;
+}
+
+.parcheRubro {
+  font-size: 0.55rem;
+}
+
+.parcheTitulo {
+  font-family: var(--f-titular);
+  font-stretch: 70%;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 8vw, 2.5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.parcheTexto {
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.parcheDetalle {
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.parcheSello {
+  position: absolute;
+  right: 0.9rem;
+  top: 1rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  rotate: 10deg;
+}
+
+/* ── el look ── */
+.look {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.escena {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-block: 1rem 3.5rem;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.trama {
+  position: absolute;
+  inset: 4% 2% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--violeta-hondo) 36%, transparent 38%) 0 0 / 3.2cqw 3.2cqw;
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+  z-index: -2;
+}
+
+.fondo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  font-family: var(--f-logo);
+  font-size: 44cqw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--lima);
+  opacity: 0.85;
+  z-index: -1;
+  white-space: nowrap;
+}
+
+.prenda {
+  width: min(88%, 30rem);
+  filter: drop-shadow(0 18px 18px rgb(11 9 16 / 0.45));
+}
+
+/* etiqueta colgante de cartón */
+.colgante {
+  position: absolute;
+  left: 2%;
+  bottom: 0;
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  width: 9.6rem;
+  padding: 1.6rem 0.8rem 0.75rem;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.25), transparent 40%),
+    #e9dfc8;
+  color: var(--negro);
+  clip-path: polygon(14% 0, 86% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
+  rotate: -7deg;
+  box-shadow: 0 10px 18px rgb(11 9 16 / 0.35);
+}
+
+.ojal {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--violeta);
+  box-shadow: inset 0 0 0 2px #b9a98a;
+}
+
+.hilo {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1rem);
+  width: 2.4rem;
+  translate: -50% 0;
+  overflow: visible;
+}
+
+.hilo path {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.colganteMarca {
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+}
+
+.colganteRubro {
+  margin-top: 0.4rem;
+  font-size: 0.5rem;
+  opacity: 0.7;
+}
+
+.colgantePrecio {
+  font-family: var(--f-titular);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--violeta-hondo);
+}
+
+.colganteFuente {
+  font-size: 0.68rem;
+  line-height: 1.25;
+  opacity: 0.8;
+}
+
+/* texto */
+.texto {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  align-content: start;
+  min-width: 0;
+}
+
+.texto > :global(div:has(> a)) {
+  width: 100%;
+}
+
+.marca {
+  font-size: 0.6rem;
+  color: var(--lima);
+}
+
+.titulo {
+  font-family: var(--f-logo);
+  font-size: clamp(2.6rem, 13vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.delLink {
+  display: grid;
+  gap: 0.15rem;
+  line-height: 1.3;
+}
+
+.delLink strong {
+  font-family: var(--f-titular);
+  font-stretch: 90%;
+  font-weight: 850;
+  font-size: 1.15rem;
+}
+
+.delLink em {
+  font-style: normal;
+  color: var(--lila);
+}
+
+.delLinkRubro {
+  font-size: 0.55rem;
+  color: var(--lima);
+}
+
+/* tallas: etiquetas de cuello */
+.tallas {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tallasRubro {
+  font-size: 0.55rem;
+  opacity: 0.85;
+}
+
+.tallasLista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cuello {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 6.5rem;
+  padding: 0.5rem 1.1rem 0.55rem;
+  background: var(--negro);
+  color: var(--papel);
+  box-shadow: 4px 4px 0 var(--lima);
+}
+
+/* puntadas en las orillas, como etiqueta tejida */
+.cuello::before,
+.cuello::after {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  border-left: 1.5px dashed rgb(241 237 248 / 0.55);
+}
+
+.cuello::before {
+  left: 0.35rem;
+}
+
+.cuello::after {
+  right: 0.35rem;
+}
+
+.cuelloPrenda {
+  font-size: 0.52rem;
+  color: var(--lima);
+}
+
+.cuelloTalla {
+  font-family: var(--f-titular);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.ficha {
+  width: 100%;
+}
+
+.notas {
+  font-size: 1.35rem;
+}
+
+@media (min-width: 60em) {
+  .look {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 3rem;
+    align-items: center;
+  }
+
+  .colgante {
+    left: 0;
+    bottom: 6%;
+  }
+}

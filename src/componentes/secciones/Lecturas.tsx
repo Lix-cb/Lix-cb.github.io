@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { RegaloColeccion } from '../../datos/tipos';
 import { azar } from '../../lib/garabatos';
 import { dinero, enumerar } from '../../lib/util';
-import { AvisarGrupo, CabeceraSeccion, Enlaces } from '../Comun';
+import { CabeceraSeccion, Enlaces } from '../Comun';
 import { Foto } from '../Foto';
 import { Nota, Palomita, Rodear } from '../pluma/Pluma';
 import type { PropsSeccion } from './Secciones';
@@ -188,7 +188,6 @@ function Coleccion({ r }: { r: RegaloColeccion }) {
       ))}
       <div className={s.acciones}>
         <Enlaces enlaces={r.enlaces} />
-        <AvisarGrupo id={r.id} titulo={`${r.titulo}, tomo(s): ___`} />
       </div>
     </article>
   );

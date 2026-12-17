@@ -15,12 +15,43 @@ function Mini({ r }: { r: Regalo }) {
         </text>
       </svg>
     );
+  const trazo = {
+    viewBox: '0 0 60 60',
+    className: s.mini,
+    'aria-hidden': true,
+    fill: 'none',
+    stroke: 'var(--lila)',
+    strokeWidth: 2.2,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+  } as const;
+  // mochila
+  if (r.tipo === 'clasificado')
+    return (
+      <svg {...trazo}>
+        <path d="M17 20q0-7 8-7h10q8 0 8 7v28q0 5-5 5H22q-5 0-5-5Z" />
+        <path d="M24 13q0-6 6-6t6 6" />
+        <path d="M21 35h18v10H21Z" />
+        <path d="M19 24q11-5 22 0" />
+      </svg>
+    );
+  // algo de audio sin foto: un par de almohadillas
+  if (r.categoria === 'audio')
+    return (
+      <svg {...trazo}>
+        <ellipse cx="20" cy="30" rx="11" ry="15" />
+        <ellipse cx="20" cy="30" rx="5" ry="8" />
+        <ellipse cx="40" cy="30" rx="11" ry="15" />
+        <ellipse cx="40" cy="30" rx="5" ry="8" />
+      </svg>
+    );
+  // cualquier otra cosa: una caja de regalo
   return (
-    <svg viewBox="0 0 60 60" className={s.mini} aria-hidden="true" fill="none" stroke="var(--lila)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M17 20q0-7 8-7h10q8 0 8 7v28q0 5-5 5H22q-5 0-5-5Z" />
-      <path d="M24 13q0-6 6-6t6 6" />
-      <path d="M21 35h18v10H21Z" />
-      <path d="M19 24q11-5 22 0" />
+    <svg {...trazo}>
+      <path d="M13 26h34v24H13Z" />
+      <path d="M10 19h40v7H10Z" />
+      <path d="M30 19v31" />
+      <path d="M30 19q-12-12-14-4t14 4q12-12 14-4t-14 4" />
     </svg>
   );
 }

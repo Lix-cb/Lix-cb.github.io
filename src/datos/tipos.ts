@@ -79,6 +79,8 @@ export type RegaloProducto = Comun & {
   tipo: 'producto';
   producto: Producto;
   talla?: string;
+  /** Tallas por prenda (ropa): [{ prenda: 'Camisa', talla: 'XXL' }, …] */
+  tallas?: { prenda: string; talla: string }[];
   presentacion?: { ideal: string; siNo?: string };
   /** Texto gigante decorativo (p. ej. '200' o 'X'). */
   fondo?: string;
@@ -138,6 +140,7 @@ export type DisenoSeccion =
   | 'audio'
   | 'perfumes'
   | 'tecnologia'
+  | 'ropa'
   | 'lecturas'
   | 'finanzas'
   | 'clasificados'
@@ -156,7 +159,7 @@ export type Categoria = {
   aviso?: { titulo: string; texto: string; detalle?: string };
   /**
    * Línea de portada. Acepta marcadores que se calculan solos:
-   * {faltan} tomos que faltan · {regalos} cuántos regalos hay en la categoría
+   * {faltan} tomos que faltan · {tomos} "tomo"/"tomos" · {regalos} cuántos regalos hay en la categoría
    */
   portada?: { etiqueta: string; texto: string };
 };

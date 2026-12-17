@@ -13,3 +13,29 @@
     var(--grano-claro),
     var(--papel);
 }
+
+.aviso {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.1rem;
+  border: 2px solid var(--negro);
+  background: var(--lima);
+  box-shadow: 5px 5px 0 var(--negro);
+  font-weight: 700;
+}
+
+.avisoTitulo {
+  font-family: var(--f-titular);
+  font-stretch: 70%;
+  font-weight: 900;
+  font-size: 1.8rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.avisoDetalle {
+  font-weight: 400;
+  font-size: 0.9rem;
+}

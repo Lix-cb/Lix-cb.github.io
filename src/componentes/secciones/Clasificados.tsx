@@ -2,7 +2,7 @@ import { useRef, type CSSProperties } from 'react';
 import type { RegaloClasificado } from '../../datos/tipos';
 import { lista } from '../../datos/regalos';
 import { useVisto } from '../../lib/movimiento';
-import { AvisarGrupo, CabeceraSeccion } from '../Comun';
+import { CabeceraSeccion } from '../Comun';
 import type { PropsSeccion } from './Secciones';
 import { Notas, Tarjeta } from './Tarjeta';
 import s from './clasificados.module.css';
@@ -108,7 +108,6 @@ function Anuncio({ r }: { r: RegaloClasificado }) {
       </div>
 
       <Notas notas={r.notas} />
-      <AvisarGrupo id={r.id} titulo={r.titulo} />
     </article>
   );
 }

@@ -6,6 +6,7 @@ import { Clasificados } from './Clasificados';
 import { Finanzas } from './Finanzas';
 import { Lecturas } from './Lecturas';
 import { Perfumes } from './Perfumes';
+import { Ropa } from './Ropa';
 import { Tecnologia } from './Tecnologia';
 
 export type PropsSeccion = { sec: Seccion; total: number };
@@ -21,6 +22,8 @@ function UnaSeccion(p: PropsSeccion) {
       return <Perfumes {...p} />;
     case 'tecnologia':
       return <Tecnologia {...p} />;
+    case 'ropa':
+      return <Ropa {...p} />;
     case 'lecturas':
       return <Lecturas {...p} />;
     case 'finanzas':

@@ -1,7 +1,7 @@
 import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
 import type { RegaloOpciones, RegaloProducto } from '../../datos/tipos';
 import { numero2, precioCorto } from '../../lib/util';
-import { AvisarGrupo, BloquePrecio, CabeceraSeccion, Enlaces, Talla } from '../Comun';
+import { BloquePrecio, CabeceraSeccion, Enlaces, Talla } from '../Comun';
 import { Foto } from '../Foto';
 import { Nota } from '../pluma/Pluma';
 import type { PropsSeccion } from './Secciones';
@@ -64,7 +64,6 @@ function Par({ r, n }: { r: RegaloProducto; n: number }) {
         ) : null}
         <BloquePrecio precios={p.precios} />
         <Enlaces enlaces={r.enlaces} />
-        <AvisarGrupo id={r.id} titulo={r.titulo} />
       </div>
     </article>
   );
@@ -122,7 +121,6 @@ function Pareja({ r }: { r: RegaloOpciones }) {
           </Nota>
         ))}
         <Enlaces enlaces={r.enlaces} />
-        <AvisarGrupo id={r.id} titulo={r.titulo} />
       </div>
     </article>
   );

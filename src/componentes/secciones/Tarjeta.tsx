@@ -5,7 +5,7 @@
  */
 import type { Producto, Regalo } from '../../datos/tipos';
 import { dinero, enumerar } from '../../lib/util';
-import { AvisarGrupo, BloquePrecio, conMarcas, Enlaces, Ficha, Talla } from '../Comun';
+import { BloquePrecio, conMarcas, Enlaces, Ficha, Talla } from '../Comun';
 import { Foto } from '../Foto';
 import { Nota } from '../pluma/Pluma';
 import s from './tarjeta.module.css';
@@ -70,6 +70,10 @@ export function Tarjeta({ r }: { r: Regalo }) {
         {r.tipo === 'producto' && (
           <>
             {r.talla && <Talla talla={r.talla} />}
+            {r.tallas?.map((t) => (
+              <Talla key={t.prenda} talla={t.talla} nota={t.prenda} />
+            ))}
+            {r.aviso && <p className={s.aviso}>{r.aviso}</p>}
             {r.producto.specs?.length ? <Ficha datos={r.producto.specs.map((x, i) => [`0${i + 1}`, x])} /> : null}
             <BloquePrecio precios={r.producto.precios} />
           </>
@@ -104,7 +108,6 @@ export function Tarjeta({ r }: { r: Regalo }) {
         <Notas notas={r.notas} />
         <Donde r={r} />
         <Enlaces enlaces={r.enlaces} />
-        <AvisarGrupo id={r.id} titulo={r.titulo} />
       </div>
     </article>
   );

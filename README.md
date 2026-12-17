@@ -34,7 +34,7 @@ Lo que se acomoda solo:
 - **Las secciones** también: primero la que tiene el regalo más caro. La numeración ("Sección 03/07") se recalcula.
 - **Los conteos**: cuántos tomos faltan, cuántos regalos hay. En los textos de portada se escriben como
   `{faltan}` y `{regalos}` en vez del número (y `{tomos}`, que se vuelve "tomo" o "tomos" según cuántos falten).
-- **Los mensajes de WhatsApp** ("¡Yo me encargo de este regalo!") y los links directos (`lix-cb.github.io/#id`).
+- **Los links directos** a cada regalo (`lix-cb.github.io/#id`).
 
 > **No cambies el `id` de un regalo que ya existe**: es su link directo y quizá ya lo compartiste.
 
@@ -44,13 +44,14 @@ Cada regalo tiene un `tipo` (qué datos lleva) y una `categoria` (en qué secci�
 
 | `tipo` | Para qué | Ejemplo actual |
 | --- | --- | --- |
-| `producto` | un producto concreto (lo más común) | Jordan 1, Crusher Evo, K719, perfumes |
+| `producto` | un producto concreto (lo más común) | Jordan 1, Crusher Evo, K719, YoungLA, almohadillas, perfumes |
 | `opciones` | "esto **o** esto" (sirve para 2, 3…) | Tenis Blazer o Converse |
 | `coleccion` | serie con tomos que faltan y prioridad | Steel Ball Run |
 | `efectivo` | dinero | 500 o 1000 varos |
 | `clasificado` | algo sin modelo específico | Mochila |
 
-Campos opcionales de `producto` que activan detalles: `talla`, `presentacion` (`ideal` / `siNo`),
+Campos opcionales de `producto` que activan detalles: `talla`, `tallas` (una por prenda, p. ej. camisa XXL y
+pantalón XL), `presentacion` (`ideal` / `siNo`),
 `aviso` (sticker), `cita`, `fondo` (texto gigante detrás de la foto, como el "200" del One Million),
 `fotoExtra` (p. ej. la caja) y, en `producto`, `specs` (ficha) y `puntos` (llamadas numeradas sobre la foto,
 en % de la foto). Todos los campos están explicados en [`src/datos/tipos.ts`](src/datos/tipos.ts).
@@ -97,9 +98,10 @@ con el nombre de la categoría.
 | `diseno` | Dirección de arte |
 | --- | --- |
 | `calzado` | anuncio de tenis de revista japonesa de streetwear |
-| `audio` | anuncio de música experimental: CD, ecualizador, bajos que vibran al tocarlos |
+| `audio` | anuncio de música experimental: el regalo más caro es el CD (con bajos que vibran al tocarlo); lo demás sale como "bonus track", un CD sencillo japonés de 8 cm con su obi |
 | `perfumes` | anuncio de lujo, con el aviso de originales en cinta de precaución |
 | `tecnologia` | catálogo de electrónica japonés de los 2000: teclas, llamadas, precio en LCD |
+| `ropa` | lookbook de streetwear: la prenda grande, etiqueta colgante con el precio, tallas como etiquetas de cuello y el aviso en un parche cosido |
 | `lecturas` | cartel de "se buscan" del oeste + manga |
 | `finanzas` | el billete del Banco de Cositas (se voltea) |
 | `clasificados` | anuncio clasificado + plano técnico |
@@ -107,6 +109,8 @@ con el nombre de la categoría.
 
 Los diseños especiales sirven para cualquier regalo de su sección: si agregas un segundo teclado o un mouse
 a `tecnologia`, sale con el mismo diseño (las teclas toman la primera palabra del título).
+Si un producto no tiene foto, el índice le pone un dibujito según el caso y en Audífonos sale un esquema
+marcado como "no es foto".
 
 ### Fotos
 
@@ -180,6 +184,7 @@ los derechos son de sus dueños):
 | Converse Chuck Taylor All Star Hi, negro (M9160C) | [Converse México](https://converse.com.mx/tenis-converse-chuck-taylor-all-star-negros-en-bota-de-lona-unisex-m9160c), fondo recortado |
 | Skullcandy Crusher Evo, True Black | skullcandy.com |
 | Redragon Galatin Pro K719, negro (teclado y acercamiento a la pantalla) | redragonshop.com |
+| YoungLA 4297 Demon Slayer Anime Tee, "Thunderclap and Flash" | [YoungLA](https://www.youngla.com/es-mx/products/4297) (foto de la variante, fondo recortado) |
 | Rabanne 1 Million Eau de Toilette 200 mL | [Lookfantastic](https://www.lookfantastic.com/p/paco-rabanne-1million-for-him-edt-200ml/10952568/), fondo recortado |
 | Halloween Man X Eau de Toilette | [Perfumes Club](https://www.perfumesclub.co.uk/en/jesus-del-pozo/halloween-man-x-eau-de-toilette-spray/p_06031/) (botella, recortada) y [Druni](https://www.druni.es/halloween-man-x-eau-toilette-hombre) (caja) |
 | Steel Ball Run, Panini México, tomos 1 y 3–16 | [Tienda Panini México](https://tiendapanini.com.mx/catalogsearch/result/?q=steel+ball+run) |
@@ -193,6 +198,9 @@ los derechos son de sus dueños):
   sobre pedido). En StockX el precio depende de la talla y del día, por eso se aclara en la página.
 - **Skullcandy Crusher Evo**: $2,050–3,300 — vendedores en Mercado Libre.
 - **Redragon K719**: $1,350–1,500 — la publicación de Mercado Libre del link ($1,349, antes $1,499).
+- **YoungLA 4297**: $1,050 — su página para México (cobra en pesos; todas las tallas y colores al mismo precio).
+- **Almohadillas Soulwit para Crusher ANC 2**: sin precio ni foto todavía. Mercado Libre no deja leer la publicación
+  de forma automática y la tienda de Soulwit estaba limitando las visitas. Para agregarlos: `precios` y `foto` en su bloque.
 - **One Million**: 200 mL en [Mercado Libre](https://www.mercadolibre.com.mx/paco-rabanne-1-million-eau-de-toilette-200ml-para-hombre/p/MLM6072140)
   ($1,900–2,200) y 100 mL en [Walmart](https://www.walmart.com.mx/ip/00070101969357) /
   [Bodega Aurrerá](https://www.bodegaaurrera.com.mx/ip/one-million-100-ml-edt-spray-paco-rabanne-one-million-model/00070101969357) (~$1,260–1,275).
@@ -202,7 +210,7 @@ los derechos son de sus dueños):
 por eso los links de StockX llevan `?size=10.5`.
 
 **Ilustraciones propias:** "Los 22" (las dos velitas en forma de 2), el billete del Banco de Cositas, el plano de la
-mochila, el cartel de "se buscan", la portada, el favicon, la vista previa y todos los trazos de pluma.
+mochila, el esquema de las almohadillas, el cartel de "se buscan", la portada, el favicon, la vista previa y todos los trazos de pluma.
 
 **Tipografías** (todas SIL Open Font License, servidas desde el sitio): Dela Gothic One, Archivo, BIZ UDPGothic,
 Michroma, DotGothic16, Hachi Maru Pop, Shippori Mincho B1 y Rye.

@@ -214,6 +214,24 @@ export const regalos: Regalo[] = [
       },
     ],
   },
+  {
+    id: 'almohadillas-crusher-anc2',
+    categoria: 'audio',
+    tipo: 'producto',
+    titulo: 'Almohadillas para audífonos Skullcandy Crusher ANC 2',
+    producto: {
+      marca: 'Soulwit',
+      modelo: 'Almohadillas para Crusher ANC 2',
+    },
+    aviso: 'Ojo: que digan Crusher ANC 2',
+    notas: ['Las de otros Crusher no le quedan.'],
+    enlaces: [
+      {
+        tienda: 'Mercado Libre',
+        url: 'https://www.mercadolibre.com.mx/soulwit-almohadillas-para-audifonos-skullcandy-crusher-anc2/up/MLMU3703536512?pdp_filters=item_id%3AMLM2651455507',
+      },
+    ],
+  },
 
   /* ── PERFUMERÍA ──────────────────────────────────────────── */
   {
@@ -334,6 +352,44 @@ export const regalos: Regalo[] = [
       {
         tienda: 'Mercado Libre',
         url: 'https://www.mercadolibre.com.mx/redragon-galatin-pro-k719-teclado-gamer-inalambrico-color-negro/p/MLM74606483?pdp_filters=item_id%3AMLM5880285790',
+      },
+    ],
+  },
+
+  /* ── ROPA ────────────────────────────────────────────────── */
+  {
+    id: 'youngla',
+    categoria: 'ropa',
+    tipo: 'producto',
+    titulo: 'Ropa YoungLA',
+    fondo: 'XXL',
+    tallas: [
+      { prenda: 'Camisa', talla: 'XXL' },
+      { prenda: 'Pantalón', talla: 'XL' },
+    ],
+    producto: {
+      marca: 'YoungLA',
+      modelo: 'Demon Slayer: Kimetsu no Yaiba – Anime Tee',
+      variante: 'Thunderclap and Flash (Zenitsu)',
+      codigo: '4297',
+      specs: ['100 % algodón, 290 g/m² (gruesa)', 'Corte oversized', 'Estampado sobre tela deslavada (look vintage)'],
+      precios: [{ min: 1050, fuente: 'página de YoungLA México, dic 2026' }],
+      foto: {
+        src: 'regalos/ropa/youngla-zenitsu',
+        anchos: [600, 1000, 1400],
+        w: 1400,
+        h: 1929,
+        alt: 'Playera negra YoungLA × Demon Slayer: atrás, Zenitsu entre relámpagos y su nombre en kanji; adelante, el logo de YoungLA',
+        recorte: true,
+      },
+    },
+    notas: ['Por fuera está **mid**.'],
+    enlaces: [
+      {
+        tienda: 'YoungLA',
+        texto: 'Ver en la página de YoungLA',
+        url: 'https://www.youngla.com/es-mx/products/4297?hcUrl=%2Fes-ES&variant=45511433388220',
+        nota: 'Ya trae seleccionada la talla XXL',
       },
     ],
   },

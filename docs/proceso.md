@@ -17,6 +17,8 @@ La **segunda iteración** (la actual) va primero; la primera queda abajo como hi
   destacados porque son los que siguen en la historia.
 - **Originales:** aviso grande en Perfumería ("Porfa, cómprenlos originales") y un recado general en la carta.
 - **Pensado para crecer:** secciones y orden calculados desde los datos; diseño genérico para categorías nuevas.
+- **Después de revisarla:** se quitó el botón "Avísale al grupo" (no hacía falta), y se agregaron ropa YoungLA
+  (sección nueva) y unas almohadillas para Skullcandy Crusher ANC 2.
 
 ## 1. Referencias (visitadas con Playwright, 390 px y 1440 px)
 
@@ -66,9 +68,10 @@ de IA" genérico, y lo "japonés" como decoración arbitraria (neones, sakura, c
 | Sección | Dirección | Detalles |
 | --- | --- | --- |
 | Calzado | Anuncio de tenis de revista de streetwear | Pares con sombra, sticker de precio, "o" gigante entre Blazer y Converse, brinquito al tocarlos |
-| Audífonos | Portada de disco / anuncio de música experimental | CD holográfico con texto circular, ecualizador, "BASS!!" que vibra (y hace vibrar el cel) al tocarlos |
+| Audífonos | Portada de disco / anuncio de música experimental | CD holográfico con texto circular, ecualizador, "BASS!!" que vibra (y hace vibrar el cel) al tocarlos. Lo demás de la sección (las almohadillas) es un "bonus track": CD sencillo japonés de 8 cm en formato tanzaku, con su obi |
 | Perfumería | Fotografía publicitaria de lujo | Aviso de originales con cinta de precaución, cifra gigante detrás (200 / X), rociada al tocar el frasco |
 | Tecnología | Catálogo de electrónica japonés de los 2000 | Teclas que se hunden, llamadas numeradas sobre la foto, precio en pantallita LCD |
+| Ropa | Lookbook de streetwear con fondo de estudio de color (fotos de calle tipo *FRUiTS*) | Morado eléctrico para que la playera negra resalte, "XXL" gigante detrás, etiqueta colgante de cartón con el precio, tallas como etiquetas de cuello tejidas, aviso en un parche cosido |
 | Lecturas | Western + manga + cartel de "se buscan" | Prioritarios grandes con líneas de velocidad; repisa de 16 tomos con los que faltan marcados |
 | Finanzas | Banco de Cositas | Billete ilustrado con Los 22, tira holográfica; se voltea de 500 a 1000 |
 | Clasificados | Catálogo industrial / plano técnico | Mochila dibujada como plano con cotas y cajetín; los requisitos son las anotaciones |
@@ -88,11 +91,21 @@ de IA" genérico, y lo "japonés" como decoración arbitraria (neones, sakura, c
 - **Steel Ball Run.** Los conteos ("7 tomos", "faltan 7") se calculan de `faltan`; no hay números escritos a mano.
   Todos los faltantes siguen siendo regalos válidos ("también me faltan"), pero los prioritarios van primero y grandes.
 - **Links viejos.** Todos los `id` anteriores se conservaron (`#tenis`, `#one-million`, `#steel-ball-run`…).
+- **YoungLA.** El link es la playera 4297 (Demon Slayer, color *Thunderclap and Flash*) y ya trae seleccionada la XXL.
+  Precio de su tienda para México ($1,050 MXN). El "por fuera está mid" va tal cual, en pluma; el aviso de pedirla
+  desde la página va arriba de la sección, como el de originales en Perfumería. Tallas: camisa XXL, pantalón XL.
+- **Almohadillas.** El link es para el **Crusher ANC 2**, otro modelo distinto del Crusher Evo de la lista. Soulwit
+  aclara que sus almohadillas para ANC 2 no le quedan al Crusher ANC, que usa la misma medida que el Evo; por eso
+  el recado "que digan Crusher ANC 2". Mercado Libre no deja leer la publicación de forma automática (no se intentó
+  saltar ese bloqueo) y la tienda de Soulwit estaba limitando las visitas: sin foto ni precio confirmados, va un
+  esquema propio marcado "no es foto" y el índice muestra "–" en vez de inventar un precio.
+- **Negritas falsas.** Dela Gothic y las demás fuentes de un solo grosor recibían una negrita sintética cuando el
+  texto heredaba un peso mayor; los kanji (服, 香水) se empastaban. Se desactivó (`font-synthesis-weight: none`).
 
 ## 5. Pensado para crecer
 
-- Agregar un regalo = un bloque en `regalos.ts`. El índice, el orden de secciones, la numeración, los conteos y los
-  mensajes de WhatsApp se recalculan.
+- Agregar un regalo = un bloque en `regalos.ts`. El índice, el orden de secciones, la numeración, los conteos y la
+  portada se recalculan.
 - Un regalo de una categoría que no existe sale en una sección genérica ("catálogo"); se probó con una lámpara de prueba.
 - Los diseños especiales aceptan más de un regalo (se probó un mouse dentro de Tecnología: las teclas dicen MOUSE).
 - `opciones` admite 2, 3 o más alternativas (la "o" va entre cada par).
@@ -102,6 +115,8 @@ de IA" genérico, y lo "japonés" como decoración arbitraria (neones, sakura, c
 - Playwright en Chromium a 375, 390, 768, 1024 y 1440 px, y WebKit (motor de Safari) a 390 px: sin scroll horizontal,
   sin elementos fuera de pantalla, sin errores en consola.
 - Interacciones: velitas, rociada, bajos, billete; anclas internas sin rotas; todos los links externos con `noopener`.
+- Extensibilidad: se probó una categoría inexistente (sale en el diseño genérico) y un segundo producto en
+  Tecnología y en Audífonos.
 - Sin JavaScript: el pre-render muestra todas las secciones, imágenes y textos.
 - Con "reducir movimiento": ninguna animación infinita corre; lo escrito a mano aparece ya escrito.
 
