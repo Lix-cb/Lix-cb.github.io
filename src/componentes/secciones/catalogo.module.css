@@ -1,0 +1,15 @@
+.catalogo {
+  --acento: var(--violeta);
+  --color-pluma: var(--violeta-hondo);
+  --foco: var(--violeta-hondo);
+  --tienda-fondo: var(--negro);
+  --tienda-texto: var(--lima);
+  --precio-color: var(--violeta-hondo);
+  padding-block: clamp(3rem, 10vw, 6rem);
+  color: var(--negro);
+  background:
+    linear-gradient(rgb(123 60 255 / 0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(123 60 255 / 0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--grano-claro),
+    var(--papel);
+}

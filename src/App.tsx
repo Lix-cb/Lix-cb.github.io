@@ -1,10 +1,9 @@
-import { regalos } from './datos/regalos';
 import { Carta } from './componentes/Carta';
 import { Cierre } from './componentes/Cierre';
 import { Encabezado } from './componentes/Encabezado';
 import { Indice } from './componentes/Indice';
 import { Portada } from './componentes/Portada';
-import { Regalo } from './componentes/regalos/Regalo';
+import { Secciones } from './componentes/secciones/Secciones';
 
 export default function App() {
   return (
@@ -17,9 +16,7 @@ export default function App() {
       <main id="contenido">
         <Carta />
         <Indice />
-        {regalos.map((r, i) => (
-          <Regalo key={r.id} r={r} n={i + 1} total={regalos.length} />
-        ))}
+        <Secciones />
       </main>
       <Cierre />
     </>

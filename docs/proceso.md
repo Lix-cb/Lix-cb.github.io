@@ -1,6 +1,115 @@
 # Proceso de diseño — Cositas Nº 22
 
 Notas de cómo se llegó a la página: qué se investigó, qué se descartó y por qué.
+La **segunda iteración** (la actual) va primero; la primera queda abajo como historial.
+
+---
+
+# Iteración 2 — 特別号 (diciembre 2026)
+
+## Qué cambió
+
+- **Identidad nueva:** de "revista hecha en casa en papel crema" a número especial de revista japonesa de fin de
+  los 90 / Y2K: negro profundo, morados eléctricos, lima como complemento, cromo y holograma solo en momentos puntuales.
+- **Regalos nuevos:** Jordan 1 "UNC Reimagined" y "Green Glow" (además de Blazer/Converse, no en su lugar),
+  audífonos Skullcandy Crusher Evo y teclado Redragon Galatin Pro K719.
+- **Steel Ball Run:** ya llegaron el 6 y el 11. Faltan 1, 4, 5, 7, 9, 10 y 13; los prioritarios (7, 9, 10, 13) van
+  destacados porque son los que siguen en la historia.
+- **Originales:** aviso grande en Perfumería ("Porfa, cómprenlos originales") y un recado general en la carta.
+- **Pensado para crecer:** secciones y orden calculados desde los datos; diseño genérico para categorías nuevas.
+
+## 1. Referencias (visitadas con Playwright, 390 px y 1440 px)
+
+| Referencia | Qué se tomó |
+| --- | --- |
+| **Portadas de *Boon*** — [sneakerhistory.com](https://sneakerhistory.com/boon-magazine-the-best-covers-of-all-time/) | La mancheta en itálica estirada que se *encima* con el objeto de portada; katakana gigante; el bloque con número y precio. → *La mancheta COSITAS cromada y sesgada, con los tenis y los 22 por delante.* |
+| ***FRUiTS*, 1998** — [Yokogao](https://www.yokogaomag.com/editorial/japanese-90s-streetwear-fashion-magazines) | Mancheta cromada, texto vertical a un lado, precio y fecha como datos de imprenta. → *コシタス en vertical, la franja con "Vol.22 · 2026.12.25", el código de barras.* |
+| **Groovisions** — [It's Nice That](https://www.itsnicethat.com/articles/groovisions) | Mascota simple como logotipo (Chappie); pósters de retícula limpia con un solo personaje repetido. → *"Los 22": dos personajes hechos con el número 2, usados como logo, velitas, favicon y firma.* |
+| **CARI — Y2K** — [cari.institute](https://cari.institute/aesthetics/y2k-aesthetic) | El catálogo de la estética Y2K: morado brillante, plástico, cromo, mascotas con contorno grueso. Sirvió más para *editar* (qué no usar) que para copiar. → *Contorno grueso y brillo de plástico en la mascota; cromo solo en la mancheta y en "GRACIAS".* |
+| ***Wipeout* (1995) / The Designers Republic** — [People's Graphic Design Archive](https://peoplesgdarchive.org/item/17488/wipeout-1995) | Bandas de micro-información, katakana como banda tipográfica, texto circular de CD, cajas de "ATTENTION". → *Franjas de datos en cada sección, el CD con texto circular en Audífonos, el aviso con cinta de precaución en Perfumería.* |
+
+No cargaron (o bloquearon el navegador automatizado): *Relax* nº 62 y Kotaku. No se usan como referencia.
+
+**Antirreferencias** (lo que el brief pidió evitar): dashboard gamer, plantilla SaaS / Framer, el "degradado morado
+de IA" genérico, y lo "japonés" como decoración arbitraria (neones, sakura, caracteres al azar). Regla que se siguió:
+**todo texto en japonés traduce algo real** (el nombre de cada sección, ありがとう al cierre, 特別号 = número especial,
+目次 = índice) y la estética viene de revistas y catálogos concretos, no de un "mood".
+
+## 2. Sistema visual
+
+- **Color.** Negro `#0b0910` (con grano), morado eléctrico `#7b3cff` y su versión honda `#4a17c2`, lila `#cbb8ff`,
+  lima ácida `#d8ff3f` como complemento (tinta "mal registrada" detrás de la mancheta), un rosa puntual.
+  Cromo (`--cromo`) y holograma (`--holo`) solo en: la mancheta, "GRACIAS", el sello de "original" y la tira del billete.
+  Las secciones alternan negro / papel lila / morado para marcar ritmo, como pliegos de distinto papel.
+- **Tipografía.** Se compararon ~20 fuentes en un specimen con los textos reales del sitio.
+
+  | Rol | Fuente | Por qué |
+  | --- | --- | --- |
+  | Logotipo, números | Dela Gothic One | Gótica japonesa gordísima, con kana propios: la misma voz en COSITAS y en コシタス |
+  | Titulares | Archivo (variable, ancho 62–125 %) | Condensada para los nombres de sección, extendida para precios y números |
+  | Texto | BIZ UDPGothic | Hecha para leerse (UD = diseño universal), con kana y latín parejos |
+  | Datos técnicos | Michroma | Las etiquetas de catálogo de electrónica |
+  | Pantallita | DotGothic16 | El LCD del precio del teclado |
+  | Pluma | Hachi Maru Pop | La letra "redondita" japonesa de cuaderno, en vez de una manuscrita genérica |
+  | Mincho | Shippori Mincho B1 | Solo para el anuncio de perfume (lujo) |
+  | Oeste | Rye | Solo el cartel de "se buscan" |
+
+  Fraunces y Shantell Sans (iteración 1) se quitaron. Todas recortadas a los caracteres del sitio: ~240 KB en total.
+- **Texturas.** Grano, trama de semitonos (círculos de puntos detrás de los productos), fotocopia en la carta,
+  mal registro de tinta. Todo en CSS/SVG, sin imágenes de textura.
+- **Mascota: "Los 22".** Dos personajes hechos con el "2" de Dela Gothic One: el morado por el cumpleaños y el lima
+  por la Navidad (caen el mismo día). Son las velitas de la portada (se apagan al tocarlas), la firma de la carta,
+  el retrato del billete, el favicon y la vista previa de WhatsApp.
+
+## 3. Dirección por sección
+
+| Sección | Dirección | Detalles |
+| --- | --- | --- |
+| Calzado | Anuncio de tenis de revista de streetwear | Pares con sombra, sticker de precio, "o" gigante entre Blazer y Converse, brinquito al tocarlos |
+| Audífonos | Portada de disco / anuncio de música experimental | CD holográfico con texto circular, ecualizador, "BASS!!" que vibra (y hace vibrar el cel) al tocarlos |
+| Perfumería | Fotografía publicitaria de lujo | Aviso de originales con cinta de precaución, cifra gigante detrás (200 / X), rociada al tocar el frasco |
+| Tecnología | Catálogo de electrónica japonés de los 2000 | Teclas que se hunden, llamadas numeradas sobre la foto, precio en pantallita LCD |
+| Lecturas | Western + manga + cartel de "se buscan" | Prioritarios grandes con líneas de velocidad; repisa de 16 tomos con los que faltan marcados |
+| Finanzas | Banco de Cositas | Billete ilustrado con Los 22, tira holográfica; se voltea de 500 a 1000 |
+| Clasificados | Catálogo industrial / plano técnico | Mochila dibujada como plano con cotas y cajetín; los requisitos son las anotaciones |
+
+## 4. Decisiones sobre el contenido
+
+- **Talla.** 28.5 cm = US 10.5 de hombre (tabla de Nike; la caja de Nike trae las dos medidas). El link de Green Glow
+  ya traía `?size=10.5`; al de UNC Reimagined se le agregó para que abra en la talla correcta.
+- **Precios.** Rangos con "≈" y la fuente/mes. Los Jordan se cotizaron en tiendas de reventa de México
+  porque StockX cambia según talla y día (se aclara junto al precio). No se convirtió de dólares: no había un tipo de
+  cambio confiable para diciembre 2026 y no se quiso inventar un número. Fuentes en el README.
+- **Fotos.** Del modelo y color exactos (GOAT, Sole Retriever, Skullcandy, Redragon), recortadas y en WebP de varios anchos.
+  Ningún producto lleva foto genérica o de relleno.
+- **Originales.** Dos niveles: el recado general en la carta (texto del brief, tono natural) y el aviso fuerte en
+  Perfumería, donde más importa. Los links salen como boletos grandes con el nombre de la tienda y un sello de "original";
+  las referencias a tiendas físicas (Nike, Medrano, San Juan de Dios…) se conservan.
+- **Steel Ball Run.** Los conteos ("7 tomos", "faltan 7") se calculan de `faltan`; no hay números escritos a mano.
+  Todos los faltantes siguen siendo regalos válidos ("también me faltan"), pero los prioritarios van primero y grandes.
+- **Links viejos.** Todos los `id` anteriores se conservaron (`#tenis`, `#one-million`, `#steel-ball-run`…).
+
+## 5. Pensado para crecer
+
+- Agregar un regalo = un bloque en `regalos.ts`. El índice, el orden de secciones, la numeración, los conteos y los
+  mensajes de WhatsApp se recalculan.
+- Un regalo de una categoría que no existe sale en una sección genérica ("catálogo"); se probó con una lámpara de prueba.
+- Los diseños especiales aceptan más de un regalo (se probó un mouse dentro de Tecnología: las teclas dicen MOUSE).
+- `opciones` admite 2, 3 o más alternativas (la "o" va entre cada par).
+
+## 6. Revisión
+
+- Playwright en Chromium a 375, 390, 768, 1024 y 1440 px, y WebKit (motor de Safari) a 390 px: sin scroll horizontal,
+  sin elementos fuera de pantalla, sin errores en consola.
+- Interacciones: velitas, rociada, bajos, billete; anclas internas sin rotas; todos los links externos con `noopener`.
+- Sin JavaScript: el pre-render muestra todas las secciones, imágenes y textos.
+- Con "reducir movimiento": ninguna animación infinita corre; lo escrito a mano aparece ya escrito.
+
+---
+
+# Iteración 1 (historial)
+
+Notas de cómo se llegó a la página: qué se investigó, qué se descartó y por qué.
 
 ## 1. Referencias (visitadas y capturadas con Playwright, diciembre 2026)
 

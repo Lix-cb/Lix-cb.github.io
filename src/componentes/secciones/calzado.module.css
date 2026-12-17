@@ -1,0 +1,426 @@
+/* Calzado: catálogo de sneakers de revista japonesa noventera (Boon). */
+.calzado {
+  --acento: var(--violeta);
+  --color-pluma: var(--violeta-hondo);
+  --color-sello: var(--violeta);
+  --foco: var(--violeta-hondo);
+  --tienda-fondo: var(--negro);
+  --tienda-texto: var(--lima);
+  --precio-color: var(--violeta-hondo);
+  position: relative;
+  padding-block: clamp(3rem, 10vw, 6rem);
+  color: var(--negro);
+  background:
+    radial-gradient(circle, rgb(123 60 255 / 0.18) 30%, transparent 33%) 0 0 / 11px 11px,
+    var(--grano-claro),
+    var(--papel);
+  overflow: clip;
+}
+
+/* スニーカー gigante en vertical, como lomo de revista */
+.fondoJp {
+  position: absolute;
+  right: -0.08em;
+  top: 1.5rem;
+  writing-mode: vertical-rl;
+  font-family: var(--f-logo);
+  font-size: clamp(7rem, 34vw, 18rem);
+  line-height: 1;
+  color: rgb(123 60 255 / 0.11);
+  pointer-events: none;
+  user-select: none;
+}
+
+.grilla {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* ── un par ── */
+.par {
+  display: grid;
+  gap: 1.2rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--negro);
+}
+
+.parFoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 13rem;
+  padding: 1.5rem 0.25rem 1rem;
+  isolation: isolate;
+}
+
+.trama {
+  position: absolute;
+  inset: 8% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--violeta) 34%, transparent 37%) 0 0 / 8px 8px;
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  z-index: -1;
+}
+
+.no {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.2rem 0.5rem 0.25rem;
+  background: var(--violeta);
+  color: var(--papel);
+  font-family: var(--f-titular);
+  font-stretch: 120%;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.sticker {
+  position: absolute;
+  right: -0.25rem;
+  top: -0.5rem;
+  display: grid;
+  place-content: center;
+  width: 6.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--negro);
+  background: var(--lima);
+  color: var(--negro);
+  font-family: var(--f-logo);
+  font-size: 0.82rem;
+  line-height: 1.05;
+  text-align: center;
+  rotate: 12deg;
+  box-shadow: 3px 3px 0 var(--negro);
+}
+
+.sticker :global(.micro) {
+  font-size: 0.45rem;
+}
+
+.parTexto {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.parTexto > :global(*) {
+  max-width: 100%;
+}
+
+.marca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.58rem;
+}
+
+.codigo {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid currentColor;
+  letter-spacing: 0.08em;
+}
+
+.modelo {
+  display: grid;
+  font-family: var(--f-titular);
+  font-stretch: 64%;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 10.5vw, 3.6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.variante {
+  font-stretch: 125%;
+  font-size: 0.56em;
+  line-height: 1.05;
+  color: var(--violeta);
+  margin-top: 0.15em;
+}
+
+.specs {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.specs li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.specs li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--violeta);
+}
+
+.parTexto > :global(div:has(> a)) {
+  width: 100%;
+}
+
+/* brinquito */
+.brinca {
+  width: 100%;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.brinca > :first-child {
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  filter: drop-shadow(0 16px 12px rgb(34 16 62 / 0.35));
+}
+
+.brinca[data-brinco='1'] > :first-child {
+  animation: brinco1 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.brinca[data-brinco='2'] > :first-child {
+  animation: brinco2 0.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes brinco1 {
+  30% {
+    transform: translateY(-18px) rotate(var(--giro-brinco));
+  }
+  62% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes brinco2 {
+  30% {
+    transform: translateY(-18px) rotate(var(--giro-brinco));
+  }
+  62% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (hover: hover) {
+  .brinca:hover > :first-child {
+    transform: translateY(-6px) rotate(calc(var(--giro-brinco) / 2.5));
+  }
+}
+
+/* ── pareja: Blazer o Converse ── */
+.pareja {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem 1rem 1.5rem;
+  background: var(--negro);
+  color: var(--papel);
+  --color-pluma: var(--lima);
+  --precio-color: var(--lima);
+  --tienda-fondo: var(--lima);
+  --tienda-texto: var(--negro);
+  --foco: var(--lima);
+  --acento: var(--lima);
+  margin-inline: calc(var(--margen) * -0.5);
+}
+
+.parejaCabeza {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+}
+
+.parejaCabeza .marca {
+  color: var(--lima);
+}
+
+.parejaTitulo {
+  font-family: var(--f-titular);
+  font-stretch: 64%;
+  font-weight: 900;
+  font-size: clamp(2rem, 10vw, 3.4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.opciones {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.opcion {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.opcion[data-lado='a'] .brinca {
+  width: 100%;
+}
+
+.opcion[data-lado='b'] .brinca {
+  width: 92%;
+  justify-self: end;
+}
+
+.opcion .brinca > :first-child {
+  filter: drop-shadow(0 16px 12px rgb(0 0 0 / 0.6));
+}
+
+.opcionNombre {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.2;
+}
+
+.opcionNombre strong {
+  font-family: var(--f-titular);
+  font-stretch: 110%;
+  font-weight: 900;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.opcionNombre em {
+  font-style: normal;
+  color: var(--lila);
+}
+
+.opcionNombre :global(.micro) {
+  color: var(--lima);
+  font-size: 0.55rem;
+}
+
+.o {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-block: 0.25rem 0;
+}
+
+.oLetra {
+  font-family: var(--f-logo);
+  font-size: clamp(5rem, 26vw, 8rem);
+  line-height: 0.75;
+  color: var(--lima);
+  font-style: italic;
+  transform: skewX(-10deg);
+}
+
+.oNota {
+  font-size: 1.3rem;
+  max-width: 7rem;
+}
+
+.parejaPie {
+  display: grid;
+  gap: 1rem;
+}
+
+.parejaNota {
+  font-size: 1.35rem;
+}
+
+/* ── escritorio ── */
+@media (min-width: 48em) {
+  .grilla {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .pareja {
+    grid-column: 1 / -1;
+    margin-inline: 0;
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .parejaCabeza {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 2rem;
+  }
+
+  .parejaCabeza .marca {
+    grid-column: 1 / -1;
+  }
+
+  .parejaPie {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* las opciones en fila, con la «o» como columna propia (sirve para 2, 3…) */
+  .opciones {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .opcion {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .o {
+    flex: none;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 6.5rem;
+    margin: 2.5rem 0 0;
+  }
+
+  .oLetra {
+    font-size: 5.5rem;
+  }
+
+  .oNota {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .opcion[data-lado='b'] .brinca {
+    width: 100%;
+  }
+}
+
+@media (min-width: 64em) {
+  .pareja {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: 2.5rem;
+  }
+
+  .parejaCabeza {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brinca > :first-child {
+    animation: none !important;
+    transition: none;
+  }
+
+  .brinca:hover > :first-child {
+    transform: none;
+  }
+}

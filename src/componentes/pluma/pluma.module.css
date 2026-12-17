@@ -1,16 +1,17 @@
-/* ── texto a mano ── */
+/* Capa "escrita a mano": plumón de libreta Y2K.
+   Color por contexto: --color-pluma (lima sobre negro, violeta sobre papel). */
+
 .nota {
   display: inline-block;
-  font-family: var(--f-pluma);
-  font-weight: 470;
-  font-variation-settings: 'INFM' 100, 'BNCE' 35, 'SPAC' 0;
-  font-size: 1.32rem;
-  line-height: 1.12;
-  color: var(--color-pluma, var(--pluma));
+  font-family: var(--f-mano);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--color-pluma, var(--lima));
+  -webkit-text-stroke: 0.35px currentColor;
   transform: rotate(var(--giro, -2deg));
   transform-origin: left center;
   text-wrap: balance;
-  -webkit-font-smoothing: auto;
 }
 
 /* la tinta se "escribe" de izquierda a derecha */
@@ -20,13 +21,11 @@
   transition: clip-path var(--dur, 0.8s) cubic-bezier(0.55, 0.1, 0.35, 1) var(--retraso, 0s);
 }
 
-/* ── trazos SVG ── */
 .trazo,
 .trazoBajo,
 .libre {
-  color: var(--color-pluma, var(--pluma));
+  color: var(--color-pluma, var(--lima));
   pointer-events: none;
-  /* el trazo puede ser más ancho que la palabra que encierra */
   max-width: none;
 }
 
@@ -66,14 +65,14 @@
 }
 
 .firma {
-  width: 9.5rem;
+  width: 9rem;
   height: auto;
 }
 
-/* ── sello de goma ── */
+/* sello de goma */
 .sello {
   display: inline-block;
-  color: var(--rojo);
+  color: var(--color-sello, var(--lima));
 }
 
 .selloGolpe {
@@ -83,24 +82,23 @@
   transition:
     transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s,
     opacity 0.12s linear 0.15s;
-  mix-blend-mode: multiply;
 }
 
 .selloTexto {
   display: inline-block;
+  max-width: 13em;
   padding: 0.5em 0.8em 0.42em;
   border: 3px solid currentColor;
   outline: 1.5px solid currentColor;
   outline-offset: 3px;
-  font-family: var(--f-etiqueta);
-  font-variation-settings: 'wdth' 70;
-  font-weight: 800;
+  font-family: var(--f-titular);
+  font-stretch: 68%;
+  font-weight: 900;
   font-size: 1.05rem;
-  line-height: 1;
-  letter-spacing: 0.07em;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
-  max-width: 13em;
   text-wrap: balance;
   -webkit-mask-image: var(--tinta-gastada);
   mask-image: var(--tinta-gastada);

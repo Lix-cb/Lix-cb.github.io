@@ -1,35 +1,53 @@
 .carta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: clamp(3rem, 10vw, 6rem) clamp(3.5rem, 12vw, 7rem);
+  padding-block: clamp(2.5rem, 9vw, 5rem);
+  background:
+    repeating-linear-gradient(-45deg, rgb(123 60 255 / 0.08) 0 2px, transparent 2px 14px),
+    var(--negro);
+}
+
+/* hoja fotocopiada */
+.hoja {
+  --color-pluma: var(--violeta-hondo);
+  --color-sello: var(--violeta);
+  --foco: var(--violeta-hondo);
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 7vw, 3.5rem) clamp(1.25rem, 6vw, 3.5rem) clamp(2.25rem, 7vw, 3.5rem);
+  background:
+    var(--xerox),
+    var(--grano-claro),
+    linear-gradient(180deg, #f6f3fb, #ebe5f5);
+  color: var(--negro);
+  rotate: -0.8deg;
+  box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.9);
 }
 
 .rubro {
-  color: var(--rojo-texto);
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid rgb(29 26 22 / 0.3);
-  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid var(--negro);
+  font-size: 0.55rem;
 }
 
 .saludo {
-  font-weight: 800;
-  font-style: italic;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
-  font-size: clamp(3.4rem, 17vw, 8.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  margin-left: -0.04em;
+  margin-top: 1.25rem;
+  font-family: var(--f-mano);
+  font-weight: 400;
+  font-size: clamp(3rem, 15vw, 5.5rem);
+  line-height: 1;
+  color: var(--violeta-hondo);
+  -webkit-text-stroke: 1px currentColor;
+  rotate: -3deg;
 }
 
 .cuerpo {
-  margin-top: 1.1rem;
-  max-width: var(--medida);
-}
-
-.primero {
-  font-size: clamp(1.3rem, 5.3vw, 1.75rem);
-  line-height: 1.32;
-  font-variation-settings: 'SOFT' 100, 'opsz' 36;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -37,7 +55,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin: 2.1rem 0 2rem -0.2rem;
+  margin: 1.8rem 0 1.6rem -0.2rem;
 }
 
 .remate {
@@ -45,35 +63,57 @@
 }
 
 .orden {
-  font-size: 1.15rem;
-  line-height: 1.55;
-  color: var(--tinta);
-  text-wrap: pretty;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* recomendación general: originales */
+.originales {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--negro);
+  color: var(--papel);
+  rotate: 0.8deg;
+}
+
+.originalesSello {
+  width: 4.6rem;
+  height: 4.6rem;
+}
+
+.originalesTitulo {
+  font-family: var(--f-titular);
+  font-stretch: 70%;
+  font-weight: 900;
+  font-size: 1.45rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--lima);
+}
+
+.originalesTexto {
+  margin-top: 0.4rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.firmaCaja {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
 }
 
 .firma {
-  margin-top: 1.25rem;
-  margin-left: auto;
-  margin-right: 1rem;
-  width: 8.5rem;
+  width: 8rem;
 }
 
-@media (min-width: 60em) {
-  .carta {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.5rem;
-  }
-
-  .rubro {
-    grid-column: 1 / -1;
-  }
-
-  .saludo {
-    grid-column: 1 / 6;
-  }
-
-  .cuerpo {
-    grid-column: 6 / 12;
-    margin-top: 0.75rem;
-  }
+.firmaMascota {
+  width: 3.6rem;
+  rotate: 8deg;
 }

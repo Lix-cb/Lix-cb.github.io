@@ -29,8 +29,8 @@
 /* fondo de espera solo para fotos con fondo (las recortadas flotan) */
 .plana[data-estado='cargando'] {
   background:
-    radial-gradient(circle at 1px 1px, rgb(29 26 22 / 0.18) 1px, transparent 1.4px) 0 0 / 7px 7px,
-    var(--papel-hondo);
+    radial-gradient(circle at 1px 1px, rgb(203 184 255 / 0.22) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--carbon-2);
 }
 
 .falta {
@@ -39,14 +39,14 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  border: 2px dashed color-mix(in srgb, var(--color-pluma, var(--pluma)) 55%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--color-pluma, var(--lima)) 55%, transparent);
   border-radius: 6px;
 }
 
 .faltaTexto {
-  font-family: var(--f-pluma);
+  font-family: var(--f-mano);
   font-variation-settings: 'INFM' 100;
-  color: var(--color-pluma, var(--pluma));
+  color: var(--color-pluma, var(--lima));
   font-size: 0.95rem;
   line-height: 1.2;
   text-align: center;

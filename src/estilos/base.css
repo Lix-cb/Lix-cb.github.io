@@ -1,50 +1,70 @@
 /* ─────────────────────────────────────────────────────────────
-   Cositas Nº 22 — sistema visual
-   Dos capas: lo impreso (tinta + una tinta directa roja, quieto)
-   y lo escrito a mano (pluma azul, lo único que se mueve).
+   COSITAS No.22 — 特別号
+   Revista japonesa de fin de los 90 × Y2K × fanzine fotocopiado.
+   Negro profundo + morado eléctrico, lima ácida como complemento,
+   cromo y holograma solo en momentos puntuales.
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  /* papel y tintas */
-  --papel: #f3ede1;
-  --papel-hondo: #e9dfcc;
-  --tinta: #1d1a16;
-  --tinta-suave: #5c554b;
-  --rojo: #d43d25;
-  --rojo-texto: #b1301b;
-  --pluma: #2643bd;
-  --pluma-clara: #b4c3ff;
-  --marcatextos: rgb(255 226 77 / 0.85);
+  --negro: #0b0910;
+  --carbon: #17131f;
+  --carbon-2: #221c2e;
+  --papel: #f1edf8;
+  --papel-2: #e2dbef;
+  --violeta: #7b3cff;
+  --violeta-claro: #a982ff;
+  --violeta-hondo: #4a17c2;
+  --uva: #22103e;
+  --lila: #cbb8ff;
+  --lima: #d8ff3f;
+  --lima-hondo: #9fd000;
+  --rosa: #ff63d8;
+  --gris: #8a8597;
+  --gris-claro: #bdb7c9;
 
-  /* campos de color por sección */
-  --oro: #e3b84a;
-  --oro-hondo: #b8892a;
-  --noche: #0e1830;
-  --noche-luz: #1d3466;
-  --billete: #d6e6d6;
-  --billete-tinta: #1e5a46;
-  --periodico: #e4ddcf;
+  --f-logo: 'Dela Gothic One', 'Arial Black', Impact, sans-serif;
+  --f-titular: 'Archivo V', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --f-texto: 'BIZ UDPGothic', 'Hiragino Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-tec: 'Michroma', 'Eurostile', 'Arial', sans-serif;
+  --f-lcd: 'DotGothic16', 'Courier New', monospace;
+  --f-mano: 'Hachi Maru Pop', 'Segoe Print', 'Comic Sans MS', cursive;
+  --f-mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', Georgia, serif;
+  --f-oeste: 'Rye', Georgia, serif;
 
-  /* tipografía */
-  --f-texto: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --f-etiqueta: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
-  --f-pluma: 'Shantell Sans Variable', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
-  --f-oeste: 'Rye', 'Fraunces Variable', Georgia, serif;
+  --margen: clamp(1rem, 4.6vw, 3.25rem);
+  --ancho: 80rem;
+  --medida: 34rem;
 
-  /* ritmo */
-  --margen: clamp(1.15rem, 5.2vw, 3.5rem);
-  --ancho: 76rem;
-  --medida: 33rem;
-  --sep-seccion: clamp(4.5rem, 16vw, 10rem);
+  /* cromo (metal pulido) y holograma (sello de autenticidad) */
+  --cromo: linear-gradient(
+    178deg,
+    #ffffff 0%,
+    #e6e1f2 22%,
+    #8e86a6 46%,
+    #2c2540 50%,
+    #b9b1d2 54%,
+    #f7f4ff 74%,
+    #a59cc0 100%
+  );
+  --holo: conic-gradient(
+    from 210deg at 50% 50%,
+    #ffb3f2,
+    #b9a2ff,
+    #8ff3ff,
+    #d8ff9e,
+    #fff4a3,
+    #ffb3f2
+  );
 
-  /* grano de papel (ruido) */
-  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grano-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-
-  /* tinta gastada (máscara para sellos) */
+  /* texturas */
+  --grano-oscuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grano-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05  0 0 0 0 .02  0 0 0 0 .1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* fotocopia: manchitas de tóner */
+  --xerox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='x'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23x)' opacity='.16'/%3E%3C/svg%3E");
+  /* tinta gastada para sellos */
   --tinta-gastada: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
-  color-scheme: light;
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -59,6 +79,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 3.5rem;
   overflow-x: clip;
+  background: var(--negro);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -69,24 +90,16 @@ html {
 
 body {
   margin: 0;
-  background: var(--grano), var(--papel);
-  color: var(--tinta);
+  background: var(--grano-oscuro), var(--negro);
+  color: var(--papel);
   font-family: var(--f-texto);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  font-optical-sizing: auto;
-  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
-}
-
-@media (min-width: 60em) {
-  body {
-    font-size: 1.1875rem;
-  }
+  font-kerning: normal;
 }
 
 img,
@@ -129,14 +142,13 @@ button {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--pluma);
+  outline: 3px solid var(--foco, var(--lima));
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 ::selection {
-  background: var(--marcatextos);
-  color: var(--tinta);
+  background: var(--lima);
+  color: var(--negro);
 }
 
 .sr-only {
@@ -154,13 +166,13 @@ button {
 .saltar {
   position: absolute;
   left: 0.75rem;
-  top: -3rem;
+  top: -4rem;
   z-index: 100;
-  padding: 0.6rem 0.9rem;
-  background: var(--tinta);
-  color: var(--papel);
-  font-family: var(--f-etiqueta);
-  font-weight: 600;
+  padding: 0.7rem 1rem;
+  background: var(--lima);
+  color: var(--negro);
+  font-family: var(--f-titular);
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -168,22 +180,6 @@ button {
   top: 0.75rem;
 }
 
-/* etiquetas impresas (mayúsculas condensadas) */
-.etiqueta {
-  font-family: var(--f-etiqueta);
-  font-variation-settings: 'wdth' 78;
-  font-weight: 640;
-  font-size: 0.78rem;
-  line-height: 1.2;
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
-}
-
-.num {
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-/* contenedor general */
 .pliego {
   width: 100%;
   max-width: calc(var(--ancho) + 2 * var(--margen));
@@ -191,8 +187,47 @@ button {
   padding-inline: var(--margen);
 }
 
-/* la capa de pluma solo se "esconde" para animarse si hay JS
-   (sin JS o con movimiento reducido, todo se ve desde el principio) */
+/* ── utilidades tipográficas ── */
+
+/* microtexto técnico, como las franjas de información de las portadas Y2K */
+.micro {
+  font-family: var(--f-tec);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* etiqueta comprimida */
+.etiqueta {
+  font-family: var(--f-titular);
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* texto en vertical (tategaki) para bordes de página */
+.vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* letras cromadas */
+.cromo {
+  background: var(--cromo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── capa de pluma: solo se esconde para animarse si hay JS ── */
 [data-pluma] {
   --revelado: 1;
 }

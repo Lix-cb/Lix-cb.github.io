@@ -1,5 +1,9 @@
 .indice {
-  padding-bottom: var(--sep-seccion);
+  padding-block: clamp(3rem, 10vw, 6rem);
+  background:
+    linear-gradient(90deg, rgb(216 255 63 / 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--grano-oscuro),
+    var(--carbon);
 }
 
 .cabeza {
@@ -9,178 +13,154 @@
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.9rem;
-  border-bottom: 3px double var(--tinta);
+  border-bottom: 3px solid var(--lima);
 }
 
 .titulo {
-  font-weight: 750;
-  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 96;
-  font-size: clamp(2.3rem, 10vw, 4.75rem);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  max-width: 7ch;
+  display: grid;
+  line-height: 0.9;
+}
+
+.tituloJp {
+  font-family: var(--f-logo);
+  font-size: clamp(3.2rem, 17vw, 7rem);
+  letter-spacing: 0.04em;
+  color: var(--lima);
+}
+
+.tituloEs {
+  margin-top: 0.4rem;
+  font-family: var(--f-titular);
+  font-stretch: 120%;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 4.4vw, 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .orden {
   display: flex;
   align-items: flex-end;
-  gap: 0.1rem;
-  margin-bottom: -0.2rem;
+  gap: 0.15rem;
   text-align: right;
 }
 
 .orden > span {
-  font-size: 1.05rem;
+  font-size: 1rem;
   max-width: 7.5rem;
 }
 
 .orden svg {
-  width: 1.4rem;
+  width: 1.3rem;
   height: auto;
   flex: none;
 }
 
-/* fila: [nº] SECCIÓN ········· $precio
- *            Nombre del regalo            */
-.fila {
-  position: relative;
-  isolation: isolate;
+.lista {
   display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  grid-template-areas:
-    'num linea'
-    'num nombre';
-  row-gap: 0.25rem;
-  min-height: 4.5rem;
-  padding-block: 0.95rem 1rem;
-  border-bottom: 1px solid rgb(29 26 22 / 0.28);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 2rem 4.2rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+  min-height: 5.5rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid rgb(241 237 248 / 0.18);
   text-decoration: none;
+  transition: background-color 0.2s;
 }
 
 .num {
-  grid-area: num;
-  padding-top: 0.05rem;
-  font-family: var(--f-texto);
-  font-weight: 800;
-  font-variation-settings: 'SOFT' 100, 'opsz' 48;
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--rojo-texto);
+  align-self: start;
+  padding-top: 0.25rem;
+  font-family: var(--f-logo);
+  font-size: 1.05rem;
+  color: var(--lima);
 }
 
-.linea {
-  grid-area: linea;
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
+.miniatura {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(123 60 255 / 0.85) 34%, transparent 37%) 0 0 / 7px 7px;
+}
+
+.miniatura > span {
+  width: auto;
+  height: auto;
+  max-width: 92%;
+  max-height: 92%;
+}
+
+.miniatura > span img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 3.9rem;
+}
+
+.mini {
+  width: 78%;
+  height: auto;
+}
+
+.texto {
+  display: grid;
+  gap: 0.12rem;
 }
 
 .seccion {
-  font-family: var(--f-etiqueta);
-  font-variation-settings: 'wdth' 78;
-  font-weight: 640;
-  font-size: 0.7rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--tinta-suave);
+  font-size: 0.5rem;
+  color: var(--lila);
 }
 
-.puntos {
-  flex: 1;
-  min-width: 1rem;
-  height: 2px;
-  align-self: center;
-  translate: 0 0.15em;
-  background: radial-gradient(circle, currentColor 0.9px, transparent 1.2px) 0 0 / 6px 2px repeat-x;
-  opacity: 0.5;
-}
-
-.precio {
-  font-family: var(--f-texto);
+.nombre {
   font-weight: 700;
-  font-variation-settings: 'SOFT' 100, 'opsz' 36;
-  font-size: 1.1rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.titulo2 {
-  grid-area: nombre;
-  font-size: 1.22rem;
-  line-height: 1.22;
-  font-weight: 470;
-  font-variation-settings: 'SOFT' 100, 'opsz' 30;
-  letter-spacing: -0.005em;
+  font-size: 1.02rem;
+  line-height: 1.28;
   text-wrap: balance;
 }
 
-.fila:active .titulo2,
-.fila:focus-visible .titulo2 {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
+.precio {
+  font-family: var(--f-logo);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--lima);
 }
 
 @media (hover: hover) {
+  .fila:hover {
+    background: rgb(123 60 255 / 0.18);
+  }
+}
+
+.fila:active {
+  background: rgb(123 60 255 / 0.25);
+}
+
+@media (min-width: 48em) {
+  .lista {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+
   .fila {
-    transition: padding 0.25s cubic-bezier(0.3, 0.7, 0.4, 1);
+    grid-template-columns: 2.4rem 5rem minmax(0, 1fr);
   }
 
-  .fila::before {
-    content: '';
-    position: absolute;
-    inset: 0.4rem -0.5rem;
-    background: var(--marcatextos);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.4, 1);
-    z-index: -1;
-    border-radius: 2px 6px 3px 5px;
-  }
-
-  .fila:hover::before {
-    transform: scaleX(1);
+  .miniatura {
+    width: 5rem;
   }
 }
 
 @media (min-width: 60em) {
-  .indice {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.5rem;
-  }
-
-  .cabeza {
-    grid-column: 1 / 5;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    border-bottom: 0;
-    border-top: 3px double var(--tinta);
-    padding-top: 1rem;
-  }
-
-  .orden {
-    margin-top: 1.5rem;
-    text-align: left;
-  }
-
-  .lista {
-    grid-column: 5 / -1;
-    border-top: 3px double var(--tinta);
-  }
-
-  .fila {
-    grid-template-columns: 3.4rem minmax(0, 1fr);
-    min-height: 5.5rem;
-  }
-
-  .num {
-    font-size: 1.6rem;
-  }
-
-  .titulo2 {
-    font-size: 1.6rem;
+  .nombre {
+    font-size: 1.15rem;
   }
 
   .precio {

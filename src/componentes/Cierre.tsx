@@ -1,7 +1,8 @@
 import { useRef } from 'react';
-import { useVisto } from '../lib/movimiento';
 import { lista } from '../datos/regalos';
-import { FlechaSale } from './Enlaces';
+import { useVisto } from '../lib/movimiento';
+import { FlechaSale } from './Comun';
+import { Mascota } from './Mascota';
 import { Nota } from './pluma/Pluma';
 import s from './cierre.module.css';
 
@@ -29,20 +30,29 @@ export function Cierre() {
   const mensaje = `Les paso la lista de deseos para el 25 🎁 (Navidad + cumpleaños). Pónganse de acuerdo para no repetir regalo:\n${lista.url}`;
   return (
     <footer className={s.cierre} id="cierre">
+      <span className={s.jp} lang="ja" aria-hidden="true">
+        {c.japones}
+      </span>
       <div className={`pliego ${s.rejilla}`}>
-        <h2 className={s.gracias}>{c.titulo}</h2>
+        <div className={s.titular}>
+          <h2 className={s.gracias}>{c.titulo}</h2>
+          <div className={s.mascotas} aria-hidden="true">
+            <span className={s.m1}>
+              <Mascota variante="cumple" guino />
+            </span>
+            <span className={s.m2}>
+              <Mascota variante="navidad" />
+            </span>
+          </div>
+        </div>
+
         <div className={s.texto}>
           <p className={s.parrafo}>{c.texto}</p>
           <Nota como="p" className={s.posdata} giro={-3} retraso={0.3}>
             {c.posdata}
           </Nota>
 
-          <a
-            className={s.compartir}
-            href={`https://wa.me/?text=${encodeURIComponent(mensaje)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className={s.compartir} href={`https://wa.me/?text=${encodeURIComponent(mensaje)}`} target="_blank" rel="noopener noreferrer">
             <span className={s.compartirPregunta}>¿Ya se pusieron de acuerdo?</span>
             <span className={s.compartirAccion}>
               Mandar la lista al grupo de la familia <FlechaSale />
@@ -53,19 +63,22 @@ export function Cierre() {
 
         <dl className={s.colofon}>
           <div>
-            <dt className="etiqueta">Edición</dt>
+            <dt className="micro">Edición</dt>
             <dd>
-              {lista.nombre} Nº {lista.numero}. Edición única, diciembre de {lista.fecha.anio}. Hecha en casa para la
-              familia. Tiraje: un ejemplar (y un link).
+              {lista.nombre} No.{lista.numero}. Edición única, diciembre de {lista.fecha.anio}. Hecha en casa para la familia.
+              Tiraje: un ejemplar (y un link).
             </dd>
           </div>
           <div>
-            <dt className="etiqueta">Fotografía de producto</dt>
-            <dd>Nike, Converse México, Panini México, Lookfantastic, Perfumes Club y Druni.</dd>
+            <dt className="micro">Fotografía de producto</dt>
+            <dd>
+              Nike, Converse México, GOAT, Sole Retriever, Skullcandy, Redragon, Rabanne vía Lookfantastic, Perfumes Club, Druni,
+              Panini México y Whakoom.
+            </dd>
           </div>
           <div>
-            <dt className="etiqueta">Tipografía</dt>
-            <dd>Fraunces, Archivo, Shantell Sans y Rye.</dd>
+            <dt className="micro">Tipografía</dt>
+            <dd>Dela Gothic One, Archivo, BIZ UDPGothic, Michroma, DotGothic16, Hachi Maru Pop, Shippori Mincho B1 y Rye.</dd>
           </div>
         </dl>
 

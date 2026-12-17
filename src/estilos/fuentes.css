@@ -1,49 +1,70 @@
 /*
- * Tipografías servidas desde el propio sitio (sin Google Fonts).
- * Son versiones recortadas de las de Fontsource: ver scripts/fuentes.py.
- *   Fraunces  — texto y titulares (SIL OFL)
- *   Archivo   — etiquetas y rótulos (SIL OFL)
- *   Shantell Sans — lo "escrito a mano" (SIL OFL)
- *   Rye       — el cartel de "Se buscan" (SIL OFL)
+ * Tipografías servidas desde el sitio, recortadas a los caracteres que se usan
+ * (ver scripts/fuentes.py). Todas SIL Open Font License.
+ *   Dela Gothic One     — mancheta, números gigantes, katakana
+ *   Archivo (variable)  — titulares comprimidos / expandidos, etiquetas
+ *   BIZ UDPGothic       — lectura
+ *   Michroma            — microtexto técnico (Y2K)
+ *   DotGothic16         — pantallitas LCD
+ *   Hachi Maru Pop      — lo escrito a mano
+ *   Shippori Mincho B1  — perfumería
+ *   Rye                 — el cartel del oeste
  */
 @font-face {
-  font-family: 'Fraunces Variable';
-  font-style: normal;
-  font-weight: 300 900;
+  font-family: 'Dela Gothic One';
+  src: url('/fuentes/dela.woff2') format('woff2');
   font-display: swap;
-  src: url('/fuentes/fraunces.woff2') format('woff2-variations'), url('/fuentes/fraunces.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Fraunces Variable';
-  font-style: italic;
-  font-weight: 300 900;
-  font-display: swap;
-  src: url('/fuentes/fraunces-italica.woff2') format('woff2-variations'),
-    url('/fuentes/fraunces-italica.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Archivo Variable';
-  font-style: normal;
-  font-weight: 200 900;
-  font-stretch: 62% 100%;
-  font-display: swap;
+  font-family: 'Archivo V';
   src: url('/fuentes/archivo.woff2') format('woff2-variations'), url('/fuentes/archivo.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Shantell Sans Variable';
-  font-style: normal;
-  font-weight: 300 700;
+  font-family: 'BIZ UDPGothic';
+  src: url('/fuentes/biz.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
-  src: url('/fuentes/shantell.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'BIZ UDPGothic';
+  src: url('/fuentes/biz-negrita.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Michroma';
+  src: url('/fuentes/michroma.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DotGothic16';
+  src: url('/fuentes/dotgothic.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hachi Maru Pop';
+  src: url('/fuentes/hachimaru.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shippori Mincho B1';
+  src: url('/fuentes/shippori.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Rye';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
   src: url('/fuentes/rye.woff2') format('woff2');
+  font-display: swap;
 }
