@@ -199,8 +199,8 @@ los derechos son de sus dueños):
 - **Skullcandy Crusher Evo**: $2,050–3,300 — vendedores en Mercado Libre.
 - **Redragon K719**: $1,350–1,500 — la publicación de Mercado Libre del link ($1,349, antes $1,499).
 - **YoungLA 4297**: $1,050 — su página para México (cobra en pesos; todas las tallas y colores al mismo precio).
-- **Almohadillas Soulwit para Crusher ANC 2**: sin precio ni foto todavía. Mercado Libre no deja leer la publicación
-  de forma automática y la tienda de Soulwit estaba limitando las visitas. Para agregarlos: `precios` y `foto` en su bloque.
+- **Almohadillas de repuesto para Crusher Evo / Hesh 3**: sin precio ni foto todavía. Mercado Libre no deja leer la
+  publicación de forma automática. Para agregarlos: `precios` y `foto` en su bloque.
 - **One Million**: 200 mL en [Mercado Libre](https://www.mercadolibre.com.mx/paco-rabanne-1-million-eau-de-toilette-200ml-para-hombre/p/MLM6072140)
   ($1,900–2,200) y 100 mL en [Walmart](https://www.walmart.com.mx/ip/00070101969357) /
   [Bodega Aurrerá](https://www.bodegaaurrera.com.mx/ip/one-million-100-ml-edt-spray-paco-rabanne-one-million-model/00070101969357) (~$1,260–1,275).

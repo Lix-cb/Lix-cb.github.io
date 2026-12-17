@@ -18,7 +18,7 @@ La **segunda iteración** (la actual) va primero; la primera queda abajo como hi
 - **Originales:** aviso grande en Perfumería ("Porfa, cómprenlos originales") y un recado general en la carta.
 - **Pensado para crecer:** secciones y orden calculados desde los datos; diseño genérico para categorías nuevas.
 - **Después de revisarla:** se quitó el botón "Avísale al grupo" (no hacía falta), y se agregaron ropa YoungLA
-  (sección nueva) y unas almohadillas para Skullcandy Crusher ANC 2.
+  (sección nueva) y unas almohadillas de repuesto para Skullcandy Crusher Evo.
 
 ## 1. Referencias (visitadas con Playwright, 390 px y 1440 px)
 
@@ -94,11 +94,11 @@ de IA" genérico, y lo "japonés" como decoración arbitraria (neones, sakura, c
 - **YoungLA.** El link es la playera 4297 (Demon Slayer, color *Thunderclap and Flash*) y ya trae seleccionada la XXL.
   Precio de su tienda para México ($1,050 MXN). El "por fuera está mid" va tal cual, en pluma; el aviso de pedirla
   desde la página va arriba de la sección, como el de originales en Perfumería. Tallas: camisa XXL, pantalón XL.
-- **Almohadillas.** El link es para el **Crusher ANC 2**, otro modelo distinto del Crusher Evo de la lista. Soulwit
-  aclara que sus almohadillas para ANC 2 no le quedan al Crusher ANC, que usa la misma medida que el Evo; por eso
-  el recado "que digan Crusher ANC 2". Mercado Libre no deja leer la publicación de forma automática (no se intentó
-  saltar ese bloqueo) y la tienda de Soulwit estaba limitando las visitas: sin foto ni precio confirmados, va un
-  esquema propio marcado "no es foto" y el índice muestra "–" en vez de inventar un precio.
+- **Almohadillas.** Al principio el link era para el Crusher ANC 2; después se cambió a las del **Crusher
+  Evo** (de repuesto, Evo/Hesh 3, publicación MLM3449997002). El recado es "que digan Crusher Evo". Mercado Libre no deja leer
+  la publicación de forma automática (no se intentó saltar ese bloqueo): sin foto ni precio confirmados, va un esquema
+  propio marcado "no es foto" y el índice muestra "–" en vez de inventar un precio. La marca no se confirmó (el link no
+  la dice), por eso se muestra como "De repuesto".
 - **Negritas falsas.** Dela Gothic y las demás fuentes de un solo grosor recibían una negrita sintética cuando el
   texto heredaba un peso mayor; los kanji (服, 香水) se empastaban. Se desactivó (`font-synthesis-weight: none`).
 

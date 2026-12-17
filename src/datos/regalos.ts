@@ -215,20 +215,19 @@ export const regalos: Regalo[] = [
     ],
   },
   {
-    id: 'almohadillas-crusher-anc2',
+    id: 'almohadillas-crusher-evo',
     categoria: 'audio',
     tipo: 'producto',
-    titulo: 'Almohadillas para audífonos Skullcandy Crusher ANC 2',
+    titulo: 'Almohadillas para audífonos Skullcandy Crusher Evo',
     producto: {
-      marca: 'Soulwit',
-      modelo: 'Almohadillas para Crusher ANC 2',
+      marca: 'De repuesto',
+      modelo: 'Almohadillas para Crusher Evo / Hesh 3',
     },
-    aviso: 'Ojo: que digan Crusher ANC 2',
-    notas: ['Las de otros Crusher no le quedan.'],
+    aviso: 'Ojo: que digan Crusher Evo',
     enlaces: [
       {
         tienda: 'Mercado Libre',
-        url: 'https://www.mercadolibre.com.mx/soulwit-almohadillas-para-audifonos-skullcandy-crusher-anc2/up/MLMU3703536512?pdp_filters=item_id%3AMLM2651455507',
+        url: 'https://articulo.mercadolibre.com.mx/MLM-3449997002-almohadillas-de-repuesto-para-skullcandy-crusherevohesh-3-_JM?pdp_filters=item_id%3AMLM3449997002',
       },
     ],
   },
